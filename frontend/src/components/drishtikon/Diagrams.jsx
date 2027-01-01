@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 
 /*
-  The two diagrams on the DRISHTIKON page.
+  The two diagrams on the DRISHTIKON-C2ge.
 
   ---------------------------------------------------------------------------
   WHY THEY ARE DIAGRAMS AND NOT PARAGRAPHS

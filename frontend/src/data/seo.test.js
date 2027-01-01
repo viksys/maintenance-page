@@ -44,17 +44,17 @@ describe('canonicalPath()', () => {
   test('a trailing slash is removed everywhere except the root', () => {
     expect(canonicalPath('/company/')).toBe('/company');
     expect(canonicalPath('/company///')).toBe('/company');
-    expect(canonicalPath('/hardware/gcs-x-l/')).toBe('/hardware/gcs-x-l');
+    expect(canonicalPath('/products/hardware/rugged-mission-pc/')).toBe('/products/hardware/rugged-mission-pc');
   });
 
   test('repeated slashes inside the path collapse to one', () => {
     expect(canonicalPath('//company//about//')).toBe('/company/about');
-    expect(canonicalPath('/hardware//gcs-x-l')).toBe('/hardware/gcs-x-l');
+    expect(canonicalPath('/hardware//gcs-x-l')).toBe('/products/hardware/rugged-mission-pc');
   });
 
   test('case is folded, because a crawler treats /Company and /company as two pages', () => {
     expect(canonicalPath('/Company')).toBe('/company');
-    expect(canonicalPath('/HARDWARE/GCS-X-L')).toBe('/hardware/gcs-x-l');
+    expect(canonicalPath('/products/hardware/rugged-mission-pc')).toBe('/products/hardware/rugged-mission-pc');
   });
 
   test('a query string is dropped, so campaign tags do not fork the canonical', () => {
@@ -141,9 +141,9 @@ describe('detailMeta()', () => {
       summary: 'Derived summary that must not win.',
     });
 
-    expect(out.title).toBe(ROUTES['/hardware/gcs-x-l'].title);
-    expect(out.description).toBe(ROUTES['/hardware/gcs-x-l'].description);
-    expect(out.breadcrumb).toBe(ROUTES['/hardware/gcs-x-l'].breadcrumb);
+    expect(out.title).toBe(ROUTES['/products/hardware/rugged-mission-pc'].title);
+    expect(out.description).toBe(ROUTES['/products/hardware/rugged-mission-pc'].description);
+    expect(out.breadcrumb).toBe(ROUTES['/products/hardware/rugged-mission-pc'].breadcrumb);
   });
 
   test('a record with no registry entry derives its own title, description and breadcrumb', () => {

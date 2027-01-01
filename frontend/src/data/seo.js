@@ -27,7 +27,7 @@ export const SITE = {
   name: 'VIKASANA Systems',
   legalName: 'VIKASANA Systems Private Limited',
   url: 'https://vikasanasystems.tech',
-  logo: 'https://vikasanasystems.tech/assets/img/logo.webp',
+  logo: 'https://vikasanasystems.tech/assets/img/Vikasana_Systems_on-light.svg',
   ogImage: 'https://vikasanasystems.tech/assets/img/og-card.jpg',
   email: 'info@vikasanasystems.tech',
   locality: 'Mangaluru',
@@ -71,6 +71,32 @@ export function absoluteUrl(value) {
 }
 
 /*
+  RECORD SLUG vs PUBLIC PATH, for the three hardware devices.
+
+  A hardware record's slug is its model designation — 'gcs-x-l' — and that is
+  what App.js hands <HardwareProduct slug=…> and what HARDWARE is keyed by. The
+  public URL is not the model number: the devices sit under /products/hardware/
+  with descriptive slugs, because that is what a buyer actually searches for.
+
+  This lives HERE, in the registry, and not beside the records in data/hardware.js,
+  because scripts/generate-seo.js evaluates seo.js as a LEAF module with no
+  imports and stubs any import it does not know — a stubbed hardwarePath would
+  return null and write a silently wrong canonical URL into every shell. The
+  registry is the one module that may not import, so the mapping comes to it.
+*/
+export const HARDWARE_PUBLIC_SLUG = {
+  'gcs-x-l': 'rugged-mission-pc',
+  'gcs-x-h': 'tactical-tablet',
+  'ecm-x': 'edge-compute-module',
+};
+
+export const HARDWARE_INDEX = '/products/hardware';
+
+/** The public URL of one device, by record slug; null for anything else. */
+export const hardwarePath = (slug) =>
+  HARDWARE_PUBLIC_SLUG[slug] ? `${HARDWARE_INDEX}/${HARDWARE_PUBLIC_SLUG[slug]}` : null;
+
+/*
   The one normal form for a path.
 
   sitemap.xml lists /company. A visitor can arrive at /company/, /Company, or
@@ -83,8 +109,29 @@ export function absoluteUrl(value) {
 export function canonicalPath(pathname) {
   const raw = pathname == null ? '/' : String(pathname);
   const bare = raw.split('#')[0].split('?')[0].toLowerCase().replace(/\/{2,}/g, '/');
-  return bare.replace(/\/+$/, '') || '/';
+  const tidy = bare.replace(/\/+$/, '') || '/';
+  return LEGACY_PATHS[tidy] || tidy;
 }
+
+/*
+  Paths that used to be canonical and are not any more.
+
+  The hardware devices moved from /hardware/<model> to
+  /products/hardware/<descriptive-slug>, and DRISHTIKON-C2 from
+  /software/drishtikon. Those URLs are indexed and linked from outside the site,
+  so normalising them here keeps one canonical tag per device: an arrival on the
+  old address declares the new one rather than competing with it.
+
+  This is the canonical-tag half of the move. It does NOT redirect — see the
+  redirects in vercel.json and the note in scripts/check-links.js.
+*/
+export const LEGACY_PATHS = {
+  ...Object.keys(HARDWARE_PUBLIC_SLUG).reduce((acc, slug) => {
+    acc[`/hardware/${slug}`] = hardwarePath(slug);
+    return acc;
+  }, {}),
+  '/software/drishtikon': '/products/software/drishtikon-c2',
+};
 
 /* Titles are suffixed with the brand automatically; keep the `title` field short. */
 const suffix = (t) => (t ? `${t} | VIKASANA Systems` : 'VIKASANA Systems');
@@ -121,28 +168,28 @@ export const ROUTES = {
   },
 
   /* --- Platforms ---------------------------------------------------------- */
-  '/products/platform': {
-    title: 'VIKASANA Control — Universal Command & Control',
+  '/products/platform/vikasana-control': {
+    title: 'VIKASANA Control — Unified Command & Control',
     description:
-      'VIKASANA Control is a universal command and control platform for heterogeneous unmanned systems, and the home of DRISHTIKON, a universal ground control and mission management platform built around interoperability and human authority.',
+      'VIKASANA Control is a Unified command and control platform for heterogeneous unmanned systems, and the home of DRISHTIKON-C2, a Unifiedground control and mission management platform built around interoperability and human authority.',
     type: 'product',
-    breadcrumb: [['Products', '/products/platform'], ['VIKASANA Control', '/products/platform']],
+    breadcrumb: [['Products', '/products/platform'], ['VIKASANA Control', '/products/platform/vikasana-control']],
     priority: 0.9,
   },
-  '/products/field-station': {
+  '/products/platform/vikasana-edge': {
     title: 'VIKASANA Edge — Tactical Edge Computing',
     description:
       'VIKASANA Edge brings distributed compute, local sensor fusion, and mesh communications to the tactical edge, so a unit stays functional when the link back to command is degraded or unavailable.',
     type: 'product',
-    breadcrumb: [['Products', '/products/platform'], ['VIKASANA Edge', '/products/field-station']],
+    breadcrumb: [['Products', '/products/platform'], ['VIKASANA Edge', '/products/platform/vikasana-edge']],
     priority: 0.9,
   },
-  '/products/handheld': {
+  '/products/platform/vikasana-core': {
     title: 'VIKASANA CORE | AI-Enabled Command & Control for Multi-Domain Defence',
     description:
       'VIKASANA CORE is a multi-domain command and control platform for UAVs, UGVs, USVs and surveillance systems, combining sensor fusion, AI-enabled decision support, fleet management and distributed mission operations.',
     type: 'product',
-    breadcrumb: [['Products', '/products/platform'], ['VIKASANA Core', '/products/handheld']],
+    breadcrumb: [['Products', '/products/platform'], ['VIKASANA Core', '/products/platform/vikasana-core']],
     priority: 0.9,
   },
 
@@ -152,7 +199,7 @@ export const ROUTES = {
   '/hardware': {
     title: 'Mission Computing Hardware',
     description:
-      'The Rugged Mission PC, Tactical Tablet, and Edge Compute Module — purpose-built rugged hardware engineered to run the DRISHTIKON command-and-control stack in the field. Hardware built only where mission software performance depends on it.',
+      'The Rugged Mission PC, Tactical Tablet, and Edge Compute Module — purpose-built rugged hardware engineered to run the DRISHTIKON-C2 command-and-control stack in the field. Hardware built only where mission software performance depends on it.',
     type: 'collection',
     priority: 0.8,
   },
@@ -178,16 +225,16 @@ export const ROUTES = {
   '/careers': {
     title: 'Careers — Build Mission Systems from Mangaluru',
     description:
-      'Engineering roles in defence software, autonomy, embedded systems, and computer vision. Build mission-critical systems from Mangaluru, on India’s western coastline.',
+  'Explore current job openings and internship opportunities at VIKASANA Systems.',
     type: 'website',
     priority: 0.8,
   },
-  '/software/drishtikon': {
-    title: 'DRISHTIKON — Universal Ground Control & Interoperability Platform',
-    description:
-      'DRISHTIKON is VIKASANA’s flagship product inside the Control platform — a vendor-neutral command-and-control layer that lets heterogeneous UAV fleets operate through one common operational framework instead of one control station per vendor.',
+  '/products/software/drishtikon-c2': {
+    title:'DRISHTIKON NGC2 — Next Generation Command & Control',
+
+    description:'Explore DRISHTIKON NGC2, VIKASANA’s multi-vendor, multi-fleet command and control platform for unmanned systems powered by UVICA architecture.',
     type: 'product',
-    breadcrumb: [['Products', '/products/platform'], ['DRISHTIKON', '/software/drishtikon']],
+    breadcrumb: [['Products', '/products/platform'], ['DRISHTIKON-C2', '/products/software/drishtikon-c2']],
     priority: 0.9,
   },
 
@@ -196,28 +243,28 @@ export const ROUTES = {
      operators search for the other. Descriptions state what the device is for,
      not what it is certified to — specifications are provisional and the pages
      say so. */
-  '/hardware/gcs-x-l': {
+  '/products/hardware/rugged-mission-pc': {
     title: 'Rugged Mission PC (GCS-X-L) — Portable Operator Console',
     description:
-      'The Rugged Mission PC is a portable operator console under VIKASANA Edge, engineered to run the full DRISHTIKON command-and-control stack on-device — built for heat, vibration, dust, intermittent power, and drop survival.',
+      'The Rugged Mission PC is a portable operator console under VIKASANA Edge, engineered to run the full DRISHTIKON-C2 command-and-control stack on-device — built for heat, vibration, dust, intermittent power, and drop survival.',
     type: 'product',
-    breadcrumb: [['Hardware', '/hardware'], ['Rugged Mission PC', '/hardware/gcs-x-l']],
+    breadcrumb: [['Hardware', '/hardware'], ['Rugged Mission PC', '/products/hardware/rugged-mission-pc']],
     priority: 0.85,
   },
-  '/hardware/gcs-x-h': {
+  '/products/hardware/tactical-tablet': {
     title: 'Tactical Tablet (GCS-X-H) — Rugged Handheld Command',
     description:
-      'The Tactical Tablet is a ruggedised handheld under VIKASANA Edge, carrying the same DRISHTIKON command layer as the console in a form factor built for forward and dismounted operators.',
+      'The Tactical Tablet is a ruggedised handheld under VIKASANA Edge, carrying the same DRISHTIKON-C2 command layer as the console in a form factor built for forward and dismounted operators.',
     type: 'product',
-    breadcrumb: [['Hardware', '/hardware'], ['Tactical Tablet', '/hardware/gcs-x-h']],
+    breadcrumb: [['Hardware', '/hardware'], ['Tactical Tablet', '/products/hardware/tactical-tablet']],
     priority: 0.85,
   },
-  '/hardware/ecm-x': {
+  '/products/hardware/edge-compute-module': {
     title: 'Edge Compute Module (ECM-X) — Headless Tactical Compute',
     description:
       'The Edge Compute Module is a headless, mountable compute node under VIKASANA Edge, running sensor fusion, inference, and mission processing at the point of collection with no reachback dependency.',
     type: 'product',
-    breadcrumb: [['Hardware', '/hardware'], ['Edge Compute Module', '/hardware/ecm-x']],
+    breadcrumb: [['Hardware', '/hardware'], ['Edge Compute Module', '/products/hardware/edge-compute-module']],
     priority: 0.85,
   },
   /* The contact page. It answers where-we-are as well, but it is named and
@@ -296,6 +343,24 @@ export const DETAIL_SECTIONS = {
   hardware: { label: 'Hardware', index: '/hardware', type: 'product' },
 };
 
+/*
+  The PUBLIC url of one detail record.
+
+  For hardware the public slug is not the record slug (see HARDWARE_PUBLIC_SLUG),
+  so this is the only correct way to address a device. Anything else, and any
+  record with no mapping, falls back to the section index — which is still right
+  for a family whose URLs are its slugs.
+
+  scripts/generate-seo.js calls this too, so the prerenderer, the sitemap and
+  the registry lookup below cannot disagree about where a page lives.
+*/
+export function detailPath(section, slug) {
+  const mapped = section === 'hardware' ? hardwarePath(slug) : null;
+  if (mapped) return mapped;
+  const meta = DETAIL_SECTIONS[section];
+  return meta ? `${meta.index}/${slug}` : null;
+}
+
 /* A title written as a sentence ends in a full stop. In a <title> the stop sits
    directly before the brand separator — "Collection is not the constraint. |
    VIKASANA Systems" — where it does nothing, so it is dropped here rather than
@@ -335,7 +400,15 @@ export function detailMeta(item) {
   if (!section || !it.slug) return {};
 
   const url = `${section.index}/${it.slug}`;
-  const written = ROUTES[url] || {};
+
+  /*
+    The registry is keyed by PUBLIC url, and a hardware record's slug is its
+    model designation — 'gcs-x-l', not 'rugged-mission-pc'. So the lookup and
+    the derived breadcrumb use different addresses: the written entry is found
+    under /products/hardware/<public-slug>, while a record with no entry still
+    derives its trail under the section index the reader navigates by.
+  */
+  const written = ROUTES[detailPath(it.section, it.slug) || url] || {};
 
   const name = trimTitle(it.name || it.title);
   const summary = it.description || it.summary || it.excerpt || it.intro || it.lead;

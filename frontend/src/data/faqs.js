@@ -17,8 +17,8 @@ export const GENERAL_FAQ = [
     a: 'VIKASANA Systems is an indigenous defence technology company based in Mangaluru, Karnataka, India. It builds the software layer that lets heterogeneous unmanned and autonomous systems operate as one coordinated force — command and control, interoperability, mission management, and edge intelligence — along with the purpose-built hardware needed to run that software in the field. It is deliberately not a drone manufacturer; it builds the coordination layer above platforms from any vendor.',
   },
   {
-    q: 'What is DRISHTIKON?',
-    a: 'DRISHTIKON is VIKASANA’s universal ground control and mission management platform, and the flagship product inside the VIKASANA Control platform. It gives an operator one interface to command unmanned systems from multiple vendors, instead of a separate ground control station per platform. Beneath the operator screen it acts as an interoperability, mission-management, safety, and common-data layer, architected around open interfaces and human authority rather than a single autopilot ecosystem.',
+    q: 'What is DRISHTIKON-C2?',
+    a: 'DRISHTIKON-C2 is VIKASANA’s Unified ground control and mission management platform, and the flagship product inside the VIKASANA Control platform. It gives an operator one interface to command unmanned systems from multiple vendors, instead of a separate ground control station per platform. Beneath the operator screen it acts as an interoperability, mission-management, safety, and common-data layer, architected around open interfaces and human authority rather than a single autopilot ecosystem.',
   },
   {
     q: 'What does software-defined, hardware-enabled mean?',

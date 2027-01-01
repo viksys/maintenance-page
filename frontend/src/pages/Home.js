@@ -236,7 +236,7 @@ const HERO_ACTION_STYLE = {
 function HeroActions({ className = 'stack-cta flex flex-wrap gap-4', style }) {
   return (
     <div className={className} style={style}>
-      <FlowButton to="/software/drishtikon" text="Explore DRISHTIKON" variant="light" style={HERO_ACTION_STYLE} />
+      <FlowButton to="/products/software/drishtikon-c2" text="Explore DRISHTIKON NGC2" variant="light" style={HERO_ACTION_STYLE} />
     </div>
   );
 }
@@ -904,7 +904,7 @@ export default function Home() {
                       </div>
 
                       <div
-                        className="text-[13px] leading-relaxed"
+                        className="text-[16px] leading-relaxed"
                         style={{ color: 'var(--stone-400)', marginTop: 10 }}
                       >
                         {c.d}
@@ -961,7 +961,7 @@ export default function Home() {
                   }}
                 >
                   {/*
-                    1536x1024. A separate file from drishtikon-console.png,
+                    1536x1024. A separate file from DRISHTIKON-C2-console.png,
                     which is 612x408 and still used in eight other places where
                     it renders small.
 
@@ -992,7 +992,7 @@ export default function Home() {
                   */}
                   <img
                     src="/assets/img/drishtikon-console-hd.webp"
-                    alt="DRISHTIKON: asset list, live tactical map with telemetry, and mission control panel"
+                    alt="DRISHTIKON-C2: asset list, live tactical map with telemetry, and mission control panel"
                     width="1536"
                     height="1024"
                     loading="lazy"

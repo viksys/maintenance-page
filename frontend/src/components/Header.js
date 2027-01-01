@@ -26,7 +26,7 @@ const nav = [
   {
     key: 'products',
     label: 'Products',
-    to: '/products/platform',
+    to: '/products/platform/vikasana-control',
     mega: {
       /*
         Flat, like Company. Products now holds seven entries across three
@@ -39,10 +39,11 @@ const nav = [
         {
           heading: 'PLATFORMS',
           links: [
-            { label: 'VIKASANA Control', sub: 'Universal Command & Control', to: '/products/platform' },
-            { label: 'VIKASANA Edge', sub: 'Tactical Edge Computing', to: '/products/field-station' },
-            { label: 'VIKASANA Core', sub: 'Mission Management & Intelligence', to: '/products/handheld' },
-          ],
+            { label: 'VIKASANA Control', sub: 'Unified Command & Control', to: '/products/platform/vikasana-control' },
+
+            { label: 'VIKASANA Edge', sub: 'Tactical Edge Computing', to: '/products/platform/vikasana-edge' },
+
+            { label: 'VIKASANA Core', sub: 'Mission Management & Intelligence', to: '/products/platform/vikasana-core' },],
         },
         {
           /*
@@ -55,15 +56,19 @@ const nav = [
           */
           heading: 'SOFTWARE',
           links: [
-            { label: 'DRISHTIKON', sub: 'Universal Ground Control & Interoperability', to: '/software/drishtikon' },
+            {
+              label: 'DRISHTIKON NGC2',
+              sub: 'Next Generation Command & Control',
+              to: '/products/software/drishtikon-c2'
+            },
           ],
         },
         {
           heading: 'HARDWARE',
           links: [
-            { label: 'Rugged Mission PC', sub: 'Portable operator console · GCS-X-L', to: '/hardware/gcs-x-l' },
-            { label: 'Tactical Tablet', sub: 'Rugged handheld · GCS-X-H', to: '/hardware/gcs-x-h' },
-            { label: 'Edge Compute Module', sub: 'Headless compute node · ECM-X', to: '/hardware/ecm-x' },
+            { label: 'Rugged Mission PC', sub: 'Portable operator console · GCS-X-L', to: '/products/hardware/rugged-mission-pc' },
+            { label: 'Tactical Tablet', sub: 'Rugged handheld · GCS-X-H', to: '/products/hardware/tactical-tablet' },
+            { label: 'Edge Compute Module', sub: 'Headless compute node · ECM-X', to: '/products/hardware/edge-compute-module' },
           ],
         },
       ],
@@ -213,6 +218,11 @@ const MOBILE_ICON_BUTTON = {
 export default function Header({ variant }) {
   const [openKey, setOpenKey] = useState(null);
   const [mobile, setMobile] = useState(false);
+  const [openCategory, setOpenCategory] = useState(null);
+  useEffect(() => {
+  if (!mobile) {
+    setOpenCategory(null);}
+  }, [mobile]);
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [pageTheme, setPageTheme] = useState(variant === 'light' ? 'light' : 'dark');
@@ -715,7 +725,7 @@ export default function Header({ variant }) {
             middle. The bar now packs left and the nav cluster is pushed right
             with ml-auto, so logo and cluster sit at the two ends with one gap
             between them rather than two. No item changed. */}
-        <div ref={barRef} className="vk-bar flex items-center">
+        <div ref={barRef} className="vk-bar flex items-center" data-home-bar={loc.pathname === '/' ? 'yes' : undefined}>
           {/*
             The logo goes home, from anywhere, every time.
 
@@ -861,7 +871,7 @@ export default function Header({ variant }) {
           </div>
 
           {/* Mobile: search stays reachable without the keyboard shortcut */}
-          <div className="lg:hidden flex items-center gap-4 ml-auto">
+          <div className="vk-phone-actions lg:hidden flex items-center gap-4 ml-auto">
             {/*
               colour: inherit — the bar owns the theme colour, these follow it.
 
@@ -1031,18 +1041,96 @@ export default function Header({ variant }) {
                       categories rather than flattened into one long list. */}
                   {n.mega && (
                     <div className="mt-3 pl-4 space-y-4">
-                      {n.mega.groups.map((g) => (
-                        <div key={g.heading}>
-                          <div className="meta mb-2" style={{ color: 'var(--text-on-dark-3)' }}>{g.heading}</div>
-                          <div className="space-y-2">
-                            {g.links.map((l) => (
-                              <Link key={l.label} to={l.to} className="block text-[14px]" style={{ color: 'var(--text-on-dark-2)' }}>
-                                + {l.label}
-                              </Link>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
+                      {n.mega.groups.map((g) => {
+                        const isProduct = n.key === 'products';
+                        const isOpen = openCategory === g.heading;
+                        return (
+                          <div key={g.heading}>
+                            {isProduct ? (
+                              <button
+                              type="button"
+                              aria-expanded={isOpen}
+                              onClick={() =>
+                                setOpenCategory(isOpen ? null : g.heading)
+                              }
+                              style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                justifyContent: 'space-between',
+                                width: '100%',
+                                minHeight: '48px',
+                                background: 'transparent',
+                                border: 'none',
+                                borderBottom: '1px solid rgba(255,255,255,0.15)',
+                                color: isOpen ? '#FF6B00' : '#FFFFFF',
+                                fontSize: '14px',
+                                fontWeight: 600,
+                                letterSpacing: '0.12em',
+                                textTransform: 'uppercase',
+                                cursor: 'pointer',
+                                padding: '12px 0',
+                                textAlign: 'left',
+                            }}
+                          >
+                            {g.heading}
+
+                           <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+            style={{
+              transform: isOpen
+                ? 'rotate(180deg)'
+                : 'rotate(0deg)',
+              transition: 'transform 0.25s ease',
+            }}
+          >
+            <path d="M6 9L12 15L18 9" />
+          </svg>
+        </button>
+      ) : (
+        <div
+          className="meta mb-2"
+          style={{ color: 'var(--text-on-dark-3)' }}
+        >
+          {g.heading}
+        </div>
+      )}
+
+      {(!isProduct || isOpen) && (
+        <div
+          className="space-y-2"
+          style={{
+            paddingTop: isProduct ? '12px' : '0',
+            paddingLeft: isProduct ? '10px' : '0',
+          }}
+        >
+          {g.links.map((l) => (
+            <Link
+              key={l.label}
+              to={l.to}
+              className="block text-[14px]"
+              onClick={() => setMobile(false)}
+              style={{
+                color: 'var(--text-on-dark-2)',
+                padding: '8px 0',
+              }}
+            >
+              + {l.label}
+            </Link>
+          ))}
+        </div>
+      )}
+
+    </div>
+  );
+})}
                     </div>
                   )}
                 </div>
@@ -1055,6 +1143,40 @@ export default function Header({ variant }) {
       </AnimatePresence>
 
       <style>{`
+        /* Mobile homepage only. Keep the two actions in their own column. */
+        @media (max-width: 767px) {
+          .vk-bar[data-home-bar="yes"] {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) 92px;
+            align-items: center;
+            column-gap: 28px !important;
+            padding-inline: 20px !important;
+          }
+          html[data-nav-floating="true"] .vk-bar[data-home-bar="yes"] {
+            padding-inline: 12px !important;
+          }
+          .vk-bar[data-home-bar="yes"] > a {
+            min-width: 0;
+            width: 100%;
+            max-width: 144px;
+          }
+          .vk-bar[data-home-bar="yes"] > a img {
+            width: 100% !important;
+            height: auto !important;
+            max-width: 100%;
+          }
+          .vk-bar[data-home-bar="yes"] > .vk-phone-actions {
+            display: flex;
+            justify-self: end;
+            gap: 4px !important;
+            margin-left: 0 !important;
+          }
+          .vk-bar[data-home-bar="yes"] > .vk-phone-actions > button {
+            width: 44px !important;
+            height: 44px !important;
+          }
+        }
+
         .anduril-link {
           /*
             Mono, uppercase, letterspaced — the same language as .nav-link in
@@ -1200,7 +1322,7 @@ function MegaLink({ l }) {
         {l.sub && (
           <span
             className="block mt-1"
-            style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--text-on-dark-3)' }}
+            style={{ fontFamily: 'var(--font-mono)', fontSize: 12, letterSpacing: '0.14em', textTransform: 'uppercase', color: 'var(--text-on-dark-3)' }}
           >
             {l.sub}
           </span>
@@ -1276,7 +1398,7 @@ function NavItem({ item, openKey, onOpen, onClose, onOpenNow, onCloseNow, onEnte
   const isOpen = openKey === item.key;
   return (
     <div
-      className="relative"
+      className= "relative flex items-center"
       onMouseEnter={() => item.mega ? onOpen(item.key) : onClose()}
     >
       <Link

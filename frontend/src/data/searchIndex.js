@@ -15,7 +15,7 @@
 
 import { HARDWARE_LIST } from '@/data/hardware';
 import { GENERAL_FAQ, CAREERS_FAQ } from '@/data/faqs';
-import { ROUTES } from '@/data/seo';
+import { ROUTES, hardwarePath } from '@/data/seo';
 import { prepare } from '@/lib/search';
 import { faqAnchor, termAnchor } from '@/lib/slug';
 
@@ -33,7 +33,7 @@ const ALIASES = {
 
      "ground station", "control station" and "edge unit" were carried over from
      the retired hardware-module records so the generic vocabulary still finds a
-     device. "drishtikon" deliberately did not come with them: it names the
+     device. "DRISHTIKON-C2" deliberately did not come with them: it names the
      software platform, and /products/platform is where that search belongs. */
   'gcs-x-l': ['gcs-x-l', 'gcsxl', 'mission pc', 'rugged pc', 'rugged laptop', 'operator console',
     'command station', 'ground control station', 'ground station', 'control station', 'gcs'],
@@ -53,26 +53,34 @@ const DOCS = [];
 /* ---- Platforms (top-ranked products) ------------------------------------ */
 DOCS.push(
   {
-    id: 'p-control', type: 'product', title: 'VIKASANA Control', url: '/products/platform',
+    id: 'p-control', type: 'product', title: 'VIKASANA Control', url: '/products/platform/vikasana-control',
     breadcrumb: 'Products / Platforms',
-    summary: 'Universal command and control for heterogeneous unmanned systems. Home of DRISHTIKON, our universal ground control and mission management platform.',
+    summary: 'Unified command and control for heterogeneous unmanned systems. Home of DRISHTIKON-C2, our Unified ground control and mission management platform.',
     body: 'One operator experience across multiple UAV platforms instead of one control station per vendor. Vendor-neutral interoperability through documented interfaces. Safety-gated command with human authority retained. One common operational picture, one fleet dashboard, one audit trail.',
-    tags: ['command', 'control', 'c2', 'ground control', 'drishtikon', 'platform'],
-    aliases: ['drishtikon', 'c2', 'command and control', 'gcs', 'ground control station'],
+    tags: ['command', 'control', 'c2', 'ground control', 'DRISHTIKON-C2', 'platform'],
+    aliases: ['DRISHTIKON-C2', 'c2', 'command and control', 'gcs', 'ground control station'],
   },
   {
-    /* DRISHTIKON is a named product in its own right, not just a mention inside
+    /* DRISHTIKON-C2 is a named product in its own right, not just a mention inside
        Control. Without its own entry, searching the product name surfaced the
        FAQ that happens to have it in the question title. */
-    id: 'p-drishtikon', type: 'product', title: 'DRISHTIKON', url: '/products/platform',
-    breadcrumb: 'Products / VIKASANA Control',
-    summary: 'VIKASANA’s universal ground control and mission management platform — one operator interface across unmanned systems from multiple vendors.',
-    body: 'Beneath the operator screen DRISHTIKON is an interoperability, mission-management, safety and common-data layer, architected around open interfaces and human authority rather than a single autopilot ecosystem. One framework across a mixed fleet.',
-    tags: ['drishtikon', 'ground control station', 'gcs', 'mission management', 'flagship'],
-    aliases: ['gcs', 'ground control station', 'universal ground control', 'control station', 'ugcs'],
+    id: 'p-drishtikon',
+    type: 'product',
+    title: 'DRISHTIKON NGC2',
+    url: '/products/software/drishtikon-c2',
+
+    breadcrumb: 'Products / Software',
+
+    summary:'Next Generation Command & Control platform for multi-vendor, multi-fleet unmanned systems.',
+
+    body:'DRISHTIKON NGC2 brings together mission planning, fleet management, telemetry, live video, digital twin rehearsal and situational awareness through the UVICA architecture.',
+
+    tags: ['drishtikon','ngc2','c2','uvica','command and control','multi-vendor','multi-fleet','mission planning','digital twin', ],
+
+    aliases: ['drishtikon-c2','drishtikon ngc2','next generation command and control','ground control station','gcs',],
   },
   {
-    id: 'p-edge', type: 'product', title: 'VIKASANA Edge', url: '/products/field-station',
+    id: 'p-edge', type: 'product', title: 'VIKASANA Edge', url: '/products/platform/vikasana-edge',
     breadcrumb: 'Products / Platforms',
     summary: 'Distributed compute, local sensor fusion, and mesh communications at the tactical edge, built to keep a unit functional when the link to command is degraded.',
     body: 'Local inference and sensor fusion run on the node rather than in a data centre it may not reach. Mesh communications keep units connected when the link is degraded. No hard dependency on connectivity. Data synchronises upward opportunistically.',
@@ -80,7 +88,7 @@ DOCS.push(
     aliases: ['tactical edge computing', 'edge intelligence', 'edge compute'],
   },
   {
-    id: 'p-core', type: 'product', title: 'VIKASANA Core', url: '/products/handheld',
+    id: 'p-core', type: 'product', title: 'VIKASANA Core', url: '/products/platform/vikasana-core',
     breadcrumb: 'Products / Platforms',
     summary: 'Mission management and battlefield intelligence — the Common Operational Picture, mission planning, and fleet management across the force.',
     body: 'One common operational picture across the force rather than a wall of disconnected feeds. Mission planning, fleet management, and cross-platform workflows. AI-assisted decision support that recommends while humans decide. Digital mission replay, audit and traceability.',
@@ -94,7 +102,7 @@ DOCS.push(
    company ships, and the only hardware URLs that exist. */
 HARDWARE_LIST.forEach((h) =>
   DOCS.push({
-    id: `hw-${h.slug}`, type: 'product', title: `${h.name} (${h.model})`, url: `/hardware/${h.slug}`,
+    id: `hw-${h.slug}`, type: 'product', title: `${h.name} (${h.model})`, url: hardwarePath(h.slug),
     breadcrumb: 'Products / Hardware',
     summary: h.card.summary,
     body: [h.intro, flat(h.bullets), h.subtitle].filter(Boolean).join(' '),

@@ -60,7 +60,7 @@ const Careers = lazyRoute(() => import('@/pages/Careers'));
 const Locations = lazyRoute(() => import('@/pages/Locations'));
 const Hardware = lazyRoute(() => import('@/pages/Hardware'));
 const HardwareProduct = lazyRoute(() => import('@/pages/HardwareProduct'));
-const Drishtikon = lazyRoute(() => import('@/pages/Drishtikon'));
+const DRISHTIKON_C2 = lazyRoute(() => import('@/pages/DRISHTIKON-C2'));
 const PrivacyPolicy = lazyRoute(() => import('@/pages/PrivacyPolicy'));
 const CookiePolicy = lazyRoute(() => import('@/pages/CookiePolicy'));
 const SecurityPolicy = lazyRoute(() => import('@/pages/SecurityPolicy'));
@@ -177,9 +177,13 @@ function App() {
               <Route path="/company" element={<Company />} />
               <Route path="/careers" element={<Careers />} />
               {/* The three platform pages — hero only. */}
-              <Route path="/products/platform" element={<VikasanaControl />} />
-              <Route path="/products/field-station" element={<VikasanaEdge />} />
-              <Route path="/products/handheld" element={<VikasanaCore />} />
+              <Route path="/products/platform/vikasana-control" element={<VikasanaControl />} />
+              <Route path="/products/platform/vikasana-edge" element={<VikasanaEdge />} />
+              <Route path="/products/platform/vikasana-core" element={<VikasanaCore />} />
+
+              <Route path="/products/platform" element={<Navigate to="/products/platform/vikasana-control" replace />} />
+              <Route path="/products/field-station" element={<Navigate to="/products/platform/vikasana-edge" replace />} />
+              <Route path="/products/handheld" element={<Navigate to="/products/platform/vikasana-core" replace />} />
               {/* THE CONTACT PAGE, AT /contact. Renamed from /locations on
                   23 September 2026.
 
@@ -207,15 +211,15 @@ function App() {
                   the same reason they are: the edge redirect does not run in
                   local dev, and this one does. */}
               <Route path="/locations" element={<Navigate to="/contact" replace />} />
-              <Route path="/software/drishtikon" element={<Drishtikon />} />
+              <Route path="/products/software/drishtikon-c2" element={<DRISHTIKON_C2 />} />
               <Route path="/hardware" element={<Hardware />} />
               {/* The three built devices — Rugged Mission PC (GCS-X-L), Tactical
               Tablet (GCS-X-H), and Edge Compute Module (ECM-X). Every hardware
               URL is declared here; there is no :slug fallback, so an unknown
               one reaches the not-found page rather than a generic template. */}
-              <Route path="/hardware/gcs-x-l" element={<HardwareProduct slug="gcs-x-l" />} />
-              <Route path="/hardware/gcs-x-h" element={<HardwareProduct slug="gcs-x-h" />} />
-              <Route path="/hardware/ecm-x" element={<HardwareProduct slug="ecm-x" />} />
+              <Route path="/products/hardware/rugged-mission-pc" element={<HardwareProduct slug="gcs-x-l" />} />
+              <Route path="/products/hardware/tactical-tablet" element={<HardwareProduct slug="gcs-x-h" />} />
+              <Route path="/products/hardware/edge-compute-module" element={<HardwareProduct slug="ecm-x" />} />
               {/* Human-readable aliases. Product names are quotable and people will
               type them; the model designation stays the canonical URL.
 
@@ -226,16 +230,36 @@ function App() {
               is ever lost, the client router still honours the alias. */}
               <Route
                 path="/hardware/rugged-mission-pc"
-                element={<Navigate to="/hardware/gcs-x-l" replace />}
+                element={<Navigate to="/products/hardware/rugged-mission-pc" replace />}
               />
               <Route
                 path="/hardware/tactical-tablet"
-                element={<Navigate to="/hardware/gcs-x-h" replace />}
+                element={<Navigate to="/products/hardware/tactical-tablet" replace />}
               />
               <Route
                 path="/hardware/edge-compute-module"
-                element={<Navigate to="/hardware/ecm-x" replace />}
+                element={<Navigate to="/products/hardware/edge-compute-module" replace />}
               />
+              {/* RETIRED URLS, KEPT AS REDIRECTS.
+
+              These four were live, are in the published sitemap, and are the
+              addresses anything already linking to this site uses: the three
+              devices were /hardware/<model> before they moved under /products,
+              and DRISHTIKON-C2 was /software/drishtikon.
+
+              GitHub Pages serves no redirects, so a 301 is not available here.
+              generate-seo.js skips every <Navigate> route, so these get no
+              prerendered shell and never reach sitemap.xml — a redirect is not
+              a URL to be indexed. On Pages the address therefore falls through
+              to 404.html, which boots the app, and the router forwards it: the
+              reader lands on the right page, by the same path /locations and
+              the three hardware aliases above already take. The 301s are in
+              vercel.json so the move is declared properly on any host that
+              reads them. */}
+              <Route path="/hardware/gcs-x-l" element={<Navigate to="/products/hardware/rugged-mission-pc" replace />} />
+              <Route path="/hardware/gcs-x-h" element={<Navigate to="/products/hardware/tactical-tablet" replace />} />
+              <Route path="/hardware/ecm-x" element={<Navigate to="/products/hardware/edge-compute-module" replace />} />
+              <Route path="/software/drishtikon" element={<Navigate to="/products/software/drishtikon-c2" replace />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/cookie-policy" element={<CookiePolicy />} />
               <Route path="/security-policy" element={<SecurityPolicy />} />

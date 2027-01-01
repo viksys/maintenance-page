@@ -16,7 +16,7 @@ import { SITE } from '@/data/seo';
       same type role, same colour, no separation — an action disguised as prose.
     - CollectionPage stacked two <p> elements with IDENTICAL class and colour,
       so the instruction was indistinguishable from the description above it.
-    - Drishtikon left an empty flex container with a margin, then a sentence.
+    - DRISHTIKON-C2 left an empty flex container with a margin, then a sentence.
 
   Each was a layout built to hold a button, with a sentence dropped where the
   button used to be. A shared convention would have decayed the same way; a
@@ -46,7 +46,7 @@ import { SITE } from '@/data/seo';
 
   This is the INLINE form: the note sits inside a band that is about something
   else, so it carries its own `.meta` label. Used on Careers, Company (twice)
-  and Drishtikon.
+  and DRISHTIKON-C2.
 
   Where the WHOLE BAND is the enquiry — the closing band of CollectionPage —
   the band's own SectionLabel eyebrow is already that label, so it composes the

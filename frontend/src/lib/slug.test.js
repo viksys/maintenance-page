@@ -73,7 +73,7 @@ describe('slug generation', () => {
   test('the same input always produces the same anchor', () => {
     /* The whole design depends on two call sites deriving the same id from the
        same string without coordinating. Any state or randomness breaks that. */
-    const q = 'What is DRISHTIKON?';
+    const q = 'What is DRISHTIKON-C2?';
     expect(faqAnchor(q)).toBe(faqAnchor(q));
     expect(termAnchor(q)).toBe(termAnchor(q));
   });

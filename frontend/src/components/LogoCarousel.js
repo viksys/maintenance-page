@@ -114,7 +114,7 @@ const SHEET = `
   height: auto;
   object-fit: contain;
   filter: grayscale(100%);
-  opacity: 0.5;
+  opacity: 0.8;
   transition: opacity 0.3s ease, filter 0.3s ease;
 }
 .logo-carousel__item:hover img {

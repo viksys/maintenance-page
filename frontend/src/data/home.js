@@ -39,7 +39,7 @@
    mission computer — and a reader had no way to connect the picture to the
    name set over it.
 
-   Each card now carries the same plate its own page does: the DRISHTIKON
+   Each card now carries the same plate its own page does: the DRISHTIKON-C2
    console screen, the GCS-X L laptop, the GCS-X H tablet. `fit` is what makes
    that possible. The console render is a 3:2 screenshot on its own near-black
    ground and fills the card as a cover crop loses almost nothing of it. The
@@ -49,11 +49,11 @@
    it. */
 export const ECOSYSTEM = [
   {
-    id: 'drishtikon',
-    t: 'DRISHTIKON',
-    d: 'Mission Control Software',
-    /* The console screens, TRANSPARENT — drishtikon-ops.webp is the same
-       artwork as drishtikon-console1.webp with its black ground cut away, and
+    id: 'DRISHTIKON-C2',
+    t: 'DRISHTIKON NGC2',
+    d: 'Next Generation Command & Control',
+    /* The console screens, TRANSPARENT — DRISHTIKON-C2-ops.webp is the same
+       artwork as DRISHTIKON-C2-console1.webp with its black ground cut away, and
        that is the only reason this card matches its neighbours.
 
        Three things were tried here. -hd covered the card edge to edge, which
@@ -66,7 +66,7 @@ export const ECOSYSTEM = [
        property that makes the laptop and the tablet work. */
     image: '/assets/img/drishtikon-ops.webp',
     fit: 'contain',
-    to: '/software/drishtikon',
+    to: '/products/software/drishtikon-c2',
   },
   {
     id: 'gcs-x-l',
@@ -76,7 +76,7 @@ export const ECOSYSTEM = [
        crop. Transparent ground, so it is contained, not covered. */
     image: '/assets/img/hero-gcs-trim.webp',
     fit: 'contain',
-    to: '/hardware/gcs-x-l',
+    to: '/products/hardware/rugged-mission-pc',
   },
   {
     id: 'gcs-x-h',
@@ -85,7 +85,7 @@ export const ECOSYSTEM = [
     /* The tablet render the product page uses. Also transparent. */
     image: '/assets/img/hero-tab.webp',
     fit: 'contain',
-    to: '/hardware/gcs-x-h',
+    to: '/products/hardware/tactical-tablet',
   },
 ];
 

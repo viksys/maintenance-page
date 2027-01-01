@@ -20,24 +20,24 @@ const sections = [
       {
         heading: 'Platforms',
         links: [
-          { label: 'VIKASANA Control — Command & Control', to: '/products/platform' },
-          { label: 'VIKASANA Edge — Tactical Edge Computing', to: '/products/field-station' },
-          { label: 'VIKASANA Core — Mission Management & Intelligence', to: '/products/handheld' },
+          { label: 'VIKASANA Control — Command & Control', to: '/products/platform/vikasana-control' },
+          { label: 'VIKASANA Edge — Tactical Edge Computing', to: '/products/platform/vikasana-edge' },
+          { label: 'VIKASANA Core — Mission Management & Intelligence', to: '/products/platform/vikasana-core' },
         ],
       },
       {
         heading: 'Software',
         links: [
-          { label: 'DRISHTIKON', to: '/software/drishtikon' },
+          { label: 'DRISHTIKON-C2', to: '/products/software/drishtikon-c2' },
         ],
       },
       {
         heading: 'Hardware',
         links: [
           { label: 'Hardware Overview', to: '/hardware' },
-          { label: 'Rugged Mission PC (GCS-X-L)', to: '/hardware/gcs-x-l' },
-          { label: 'Tactical Tablet (GCS-X-H)', to: '/hardware/gcs-x-h' },
-          { label: 'Edge Compute Module (ECM-X)', to: '/hardware/ecm-x' },
+          { label: 'Rugged Mission PC (GCS-X-L)', to: '/products/hardware/rugged-mission-pc' },
+          { label: 'Tactical Tablet (GCS-X-H)', to: '/products/hardware/tactical-tablet' },
+          { label: 'Edge Compute Module (ECM-X)', to: '/products/hardware/edge-compute-module' },
         ],
       },
     ],

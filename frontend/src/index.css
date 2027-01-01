@@ -684,6 +684,7 @@ html, body {
 /* Nav */
 .nav-link {
     color: var(--stone-700);
+    font-size: 12px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -1727,8 +1728,8 @@ html[data-nav-theme='light'][data-nav-floating='true'] .vk-bar::after {
    console band now, and that band's own bleed carries the close. */
 
 /* ============================================================
-   DRISHTIKON HERO — the one light plate on the site
-   See the note at the markup in pages/Drishtikon.js for why.
+   DRISHTIKON-C2-C2 HERO — the one light plate on the site
+   See the note at the markup in pages/DRISHTIKON-C2-C2.js for why.
    ============================================================ */
 
 .dk-hero {
@@ -1843,7 +1844,7 @@ html[data-nav-theme='light'][data-nav-floating='true'] .vk-bar::after {
    also the one place on the site where a single word IS the composition, which
    is what earns the exception.
 
-   The size is bounded by the word: DRISHTIKON is ten characters, and at 9.2vw
+   The size is bounded by the word: DRISHTIKON-C2-C2 is ten characters, and at 9.2vw
    it runs to roughly two thirds of the container at every width above the
    breakpoint — which leaves the right third empty on purpose. Fill it and the
    name stops reading as a mark.
@@ -1855,14 +1856,14 @@ html[data-nav-theme='light'][data-nav-floating='true'] .vk-bar::after {
     /*
        THE SCALE IS A VARIABLE BECAUSE FOUR PRODUCTS HAVE FOUR NAME LENGTHS.
 
-       9.2vw was solved for "DRISHTIKON" — ten characters reaching about two
+       9.2vw was solved for "DRISHTIKON-C2-C2" — ten characters reaching about two
        thirds of the plate. "VIKASANA CONTROL" is sixteen and would run past
        the gutter at the same setting; broken onto two lines it wants to be
        smaller still, or the plate becomes all wordmark.
 
        Multiplying one shared clamp keeps the four titles in a stated
        relationship instead of four unrelated font sizes in four files. The
-       default is 1 so DRISHTIKON needs to say nothing. */
+       default is 1 so DRISHTIKON-C2-C2 needs to say nothing. */
     --dk-title-scale: 1;
     font-size: calc(clamp(48px, 9.2vw, 148px) * var(--dk-title-scale));
     line-height: 0.9;
@@ -1985,7 +1986,7 @@ html[data-nav-theme='light'][data-nav-floating='true'] .vk-bar::after {
     /* Down from clamp(15, 1.16vw, 17.5). Two justified paragraphs at the old
        size filled most of the right column's height, which put the lifecycle
        line and the plate's lower edge under pressure. */
-    font-size: clamp(13.5px, 1.02vw, 16px);
+    font-size: clamp(16px, 1.2vw, 19px);
     line-height: 1.6;
     color: #1C1C1C;
     /* Ragged, with the rest of the site — see the note on .legal-body. This
@@ -2021,9 +2022,9 @@ html[data-nav-theme='light'][data-nav-floating='true'] .vk-bar::after {
 .dk-hero__dot { opacity: 0.45; }
 
 /* ============================================================
-   DRISHTIKON — THE PLATFORM
+   DRISHTIKON-C2-C2 — THE PLATFORM
    One figure, one numbered index beside it. See the note at the markup in
-   pages/Drishtikon.js for the reasoning behind the layout.
+   pages/DRISHTIKON-C2-C2.js for the reasoning behind the layout.
    ============================================================ */
 
 /* ------------------------------------------------------------------
@@ -2185,9 +2186,9 @@ html[data-nav-theme='light'][data-nav-floating='true'] .vk-bar::after {
 
 
 /* ============================================================
-   DRISHTIKON — MODULARITY
+   DRISHTIKON-C2-C2 — MODULARITY
    A core rule across the section with five modules hanging off it. See the
-   note at the markup in pages/Drishtikon.js.
+   note at the markup in pages/DRISHTIKON-C2-C2.js.
 
    NO BOXES. The core was a bordered bar and the modules were cells in a
    ruled grid; together they drew nine lines around content that needed one.
@@ -2799,7 +2800,10 @@ li.looping-words__list {
 /* Body scale. Looser leading than the previous pass â€” long-form sections were
    reading dense at desktop distance. */
 .copy-lead  { font-size: clamp(15.5px, 1.08vw, 17.5px); line-height: 1.66; }
-.copy-body  { font-size: clamp(14.5px, 0.98vw, 15.5px); line-height: 1.7; }
+.copy-body {
+    font-size: clamp(16px, 1.2vw, 19px);
+    line-height: 1.55;
+}
 
 /*
   Legal document body copy.
@@ -3724,4 +3728,176 @@ p, .copy-body, .copy-lead, .legal-body, .measure {
     }
     .ch-hero__marks { display: none; }
     .ch-hero__inner { padding-bottom: clamp(96px, 16vh, 140px); }
+}
+/* Mobile homepage header spacing */
+@media (max-width: 767px) {
+
+  .landing .vk-bar {
+    --vk-gutter-pad: 20px;
+    --vk-surface-pad: 12px;
+    column-gap: 24px;
+  }
+
+  .landing .vk-bar > a {
+    flex: 0 1 150px;
+    min-width: 0;
+  }
+
+  .landing .vk-bar > a img {
+    width: 100% !important;
+    max-width: 150px;
+    height: auto !important;
+  }
+
+  .landing .vk-bar > div.ml-auto {
+    margin-left: auto;
+    flex: none;
+    gap: 4px;
+  }
+
+  .landing .vk-bar > div.ml-auto > button {
+    width: 44px;
+    height: 44px;
+  }
+
+}
+/* =========================================
+   VIKASANA MOBILE FOOTER DESIGN
+   Only applies to mobile screens
+   ========================================= */
+
+/* VIKASANA MOBILE ACCORDION FOOTER */
+
+@media (max-width: 767px) {
+
+    .mobile-footer-section {
+        border-bottom: 1px solid;
+        padding: 0;
+    }
+
+    .mobile-footer-section summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 60px;
+        cursor: pointer;
+        list-style: none;
+        font-family: var(--font-sans);
+        font-size: 15px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+    }
+
+    .mobile-footer-section summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .mobile-footer-section summary::after {
+        content: "+";
+        font-size: 26px;
+        font-weight: 400;
+        color: var(--amber);
+    }
+
+    .mobile-footer-section[open] summary::after {
+        content: "−";
+    }
+
+    .mobile-footer-section ul {
+        padding-bottom: 16px;
+    }
+
+    .mobile-footer-section li a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 15px;
+    }
+
+    .mobile-footer-section summary:focus-visible {
+        outline: 2px solid var(--amber);
+        outline-offset: 3px;
+    }
+
+    .mobile-footer-bottom {
+        padding-top: 36px;
+        font-size: 13px;
+        line-height: 1.6;
+        text-align: left;
+    }
+
+    .mobile-footer-bottom a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        font-size: 14px;
+    }
+}
+@media (max-width: 767px) {
+
+    .mobile-footer-bottom {
+        padding-top: 24px;
+        text-align: center;
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .mobile-footer-legal {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding-bottom: 16px;
+        border-bottom: 1px solid currentColor;
+        border-bottom-color: rgba(128, 128, 128, 0.25);
+    }
+
+    .mobile-footer-legal a {
+        font-size: 14px;
+    }
+
+    .mobile-footer-copyright {
+        padding-top: 20px;
+    }
+}
+@media (max-width: 767px) {
+
+    .mobile-footer-social {
+        list-style: none;
+        margin: 0;
+        padding: 0 0 16px;
+    }
+
+    .mobile-footer-social li a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        width: 100%;
+        min-height: 44px;
+        font-size: 15px;
+        font-weight: 400;
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .mobile-footer-social li a svg {
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+    }
+
+    .mobile-footer-social li a:hover,
+    .mobile-footer-social li a:focus-visible {
+        color: var(--amber) !important;
+    }
+}
+@media (max-width: 767px) {
+
+    .landing .vk-bar > a img {
+        width: 150px !important;
+        height: auto !important;
+    }
+
 }

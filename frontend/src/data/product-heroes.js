@@ -2,7 +2,7 @@
    The light opening plate for the four product pages.
 
    ONE FILE FOR FOUR HEROES so the set can be read as a set. These are the
-   plates a visitor compares — DRISHTIKON against CONTROL against EDGE against
+   plates a visitor compares — DRISHTIKON-C2 against CONTROL against EDGE against
    CORE — and the thing that matters most is that the four are saying different
    things at the same level of specificity. Split across four page files that is
    impossible to check; here it is one screen.
@@ -11,7 +11,7 @@
    the copy already on each page's old dark hero, reorganised into the plate's
    two-column shape. Nothing here makes a claim the site was not already making.
 
-   titleScale: the wordmark clamp in index.css is solved for "DRISHTIKON" at ten
+   titleScale: the wordmark clamp in index.css is solved for "DRISHTIKON-C2" at ten
    characters. The other three are two-word names of sixteen, thirteen and
    thirteen characters set on two lines, so they take a smaller multiple — see
    the note on .dk-hero__title.

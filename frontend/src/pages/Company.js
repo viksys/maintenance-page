@@ -175,9 +175,11 @@ const ABOUT_PARAGRAPHS = [
   new inventions.
 */
 const PRODUCTS = [
-  { kicker: 'COMMAND & CONTROL', name: 'DRISHTIKON', d: 'A unified command environment for compatible UAVs, UGVs, USVs and surveillance systems.', to: '/products/platform' },
-  { kicker: 'EDGE INTELLIGENCE', name: 'GCS-X L', d: 'A rugged modular mission computer for field and command deployments.', to: '/products/field-station' },
-  { kicker: 'MISSION INTELLIGENCE', name: 'GCS-X H', d: 'A rugged handheld mission controller for tactical operations at the edge.', to: '/products/handheld' },
+  { kicker: 'COMMAND & CONTROL',name: 'DRISHTIKON NGC2',d: 'A multi-vendor, multi-fleet command and control platform for unmanned systems across air, land, sea and underwater domains.',to: '/products/software/drishtikon-c2'},
+
+  { kicker: 'EDGE INTELLIGENCE', name: 'GCS-X L', d: 'A rugged modular mission computer for field and command deployments.', to: '/products/hardware/rugged-mission-pc' },
+
+  { kicker: 'MISSION INTELLIGENCE', name: 'GCS-X H', d: 'A rugged handheld mission controller for tactical operations at the edge.', to: '/products/hardware/tactical-tablet' },
 ];
 
 const DOMAINS = ['Air', 'Ground', 'Maritime', 'Fixed Surveillance'];
@@ -186,7 +188,10 @@ const COMPANY_INFO = [
   ['Legal Entity', 'VIKASANA SYSTEMS PRIVATE LIMITED'],
   ['Corporate Identity Number (CIN)', 'U26515KA2026PTC226027'],
   ['Incorporated', '13 August 2026'],
-  ['Registered Office', 'Mangaluru, Karnataka, India'],
+  [
+  'Registered Office',
+  '15-5-223/56, 2nd Floor, Shop No. 218, Milestone25, Balmatta Road, Jyothi Circle to Collectors Gate Junction, Mangalore Collectorate, Dakshina Kannada, Mangalore, Karnataka, India – 575001'
+  ]
 ];
 
 /* PRINCIPLES lived here and is deleted with the How We Work section it fed;
@@ -265,7 +270,7 @@ export default function Company() {
                 a real one: three columns read as a set, and three ragged right
                 edges put three uneven edges into a block the eye takes in at
                 once. That is true, and it lost to the fact that the same rule
-                also set the legal pages and the Drishtikon hero, so the site
+                also set the legal pages and the DRISHTIKON-C2 hero, so the site
                 was running two settings for the same kind of prose and a
                 reader met both. One setting everywhere beats the better
                 setting in one place.

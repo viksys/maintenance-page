@@ -22,7 +22,7 @@ import { lockScroll, unlockScroll } from '@/lib/smooth-scroll';
    navigating, so the engine still decides what the answer is. */
 const POPULAR = [
   'Command & Control',
-  'DRISHTIKON',
+  'DRISHTIKON-C2',
   'Edge AI',
   'Autonomous Defence',
   'Sensor Fusion',
@@ -553,7 +553,7 @@ export default function SearchOverlay({ open, onClose }) {
                to be the dimmest colour as well. */
             .vk-result-type {
               font-family: var(--font-mono);
-              font-size: 10px;
+              font-size: 12px;
               letter-spacing: 0.16em;
               text-transform: uppercase;
               color: var(--text-on-dark-3);
@@ -563,7 +563,7 @@ export default function SearchOverlay({ open, onClose }) {
                in practice while the panel was translucent over a light page). */
             .vk-result-desc {
               font-family: var(--font-sans);
-              font-size: 13px;
+              font-size: 14px;
               color: var(--text-on-dark-3);
               margin-top: 5px;
               white-space: nowrap;

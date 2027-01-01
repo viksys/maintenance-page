@@ -27,7 +27,7 @@ export default function Hardware() {
       eyebrow="// Products / Hardware"
       title="Purpose-built hardware for"
       titleAmber="the field."
-      intro="DRISHTIKON runs on any suitable operator machine — and on VIKASANA's own rugged hardware, built to run the full stack where consumer or generic enterprise hardware was not designed to survive. Hardware is built only where software performance depends on it."
+      intro="DRISHTIKON-C2 runs on any suitable operator machine — and on VIKASANA's own rugged hardware, built to run the full stack where consumer or generic enterprise hardware was not designed to survive. Hardware is built only where software performance depends on it."
       items={items}
       basePath="/hardware"
       sectionLabel="Hardware"

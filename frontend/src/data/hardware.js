@@ -21,7 +21,7 @@
 export const HARDWARE = {
   'gcs-x-l': {
     slug: 'gcs-x-l',
-    /* The DRISHTIKON-style plate. Five registers, in the order the eye takes
+    /* The DRISHTIKON-C2-style plate. Five registers, in the order the eye takes
        them: category, model, product class, the one-line claim, then the
        paragraph that earns it — and the lifecycle line last, which is the
        page's table of contents in four words.
@@ -36,7 +36,7 @@ export const HARDWARE = {
       kicker: 'MISSION COMPUTER',
       subtitle: 'Modular mission computing, built around the mission.',
       body: [
-        'A rugged computing platform designed to run DRISHTIKON at the tactical '
+        'A rugged computing platform designed to run DRISHTIKON-C2 at the tactical '
         + 'edge. Its modular architecture lets forces configure the system around '
         + 'the mission — adding displays, operator controls, communications and '
         + 'mission-specific interfaces as required.',
@@ -48,9 +48,9 @@ export const HARDWARE = {
     name: 'Rugged Mission PC',
     subtitle: 'Mission computing, built for the field.',
     intro:
-      'A rugged, modular operator workstation running the DRISHTIKON mission environment at the tactical edge. It exists to run mission software reliably where standard computing cannot — mission control, telemetry, planning and operator workflows in one field-deployable system.',
+      'A rugged, modular operator workstation running the DRISHTIKON-C2 mission environment at the tactical edge. It exists to run mission software reliably where standard computing cannot — mission control, telemetry, planning and operator workflows in one field-deployable system.',
     bullets: [
-      'On-device compute — the full DRISHTIKON mission environment runs locally.',
+      'On-device compute — the full DRISHTIKON-C2 mission environment runs locally.',
       'Offline capable — no hard dependency on connectivity or cloud.',
       'Field rugged — engineered for heat, vibration, dust, intermittent power and drop survival.',
     ],
@@ -78,7 +78,7 @@ export const HARDWARE = {
     card: {
       kicker: 'HARDWARE · CONSOLE',
       summary:
-        'A portable operator console running the full DRISHTIKON command-and-control stack on-device at the tactical edge.',
+        'A portable operator console running the full DRISHTIKON-C2 command-and-control stack on-device at the tactical edge.',
     },
   },
 

@@ -2,7 +2,7 @@
 /*
   check-drishtikon-copy.js
   ------------------------
-  Enforce the DRISHTIKON page's copy rules against src/data/drishtikon.js.
+  Enforce the DRISHTIKON-C2 page's copy rules against src/data/drishtikon.js.
 
   Why this exists
   ---------------
@@ -43,7 +43,7 @@ const code = raw
   This used to collect each quoted literal separately. Every paragraph in this
   file is written as a concatenation across source lines for readability:
 
-      'DRISHTIKON gives operators a common interface for UAVs, UGVs, USVs and '
+      'DRISHTIKON-C2 gives operators a common interface for UAVs, UGVs, USVs and '
       + 'surveillance systems across multiple vendors and environments. …'
 
   so the length rule and the sentence-count rule below were measuring source
@@ -82,8 +82,13 @@ const fail = (rule, detail) => {
 /* 1. Marketing vocabulary, and the phrases the brief calls worn out. Word
       boundaries on both sides so "advanced" is caught and "advances" is not
       matched inside another word by accident. */
+/* 'next-generation' and 'next generation' were on this list until the product
+   was renamed DRISHTIKON NGC2, whose name expands to exactly that: the hero
+   kicker reads NEXT GENERATION COMMAND & CONTROL. Banning the expansion of the
+   product's own name would mean the page could not print it, so the two terms
+   came off. Everything else here is still filler and still banned. */
 const BANNED = [
-  'advanced', 'next-generation', 'next generation', 'seamless', 'seamlessly',
+  'advanced', 'seamless', 'seamlessly',
   'revolutionary', 'revolutionize', 'revolutionise', 'cutting-edge',
   'state-of-the-art', 'world-class', 'best-in-class', 'game-changing',
   'AI-powered', 'AI-driven', 'powered by AI', 'unparalleled', 'robust',
@@ -102,7 +107,7 @@ const LIMITED = {
   'mission software': 0,
 };
 
-console.log('DRISHTIKON copy rules\n');
+console.log('DRISHTIKON-C2 copy rules\n');
 
 console.log('banned vocabulary');
 BANNED.forEach((w) => {
@@ -156,7 +161,11 @@ if (failures === beforeLen) console.log('  ok    every block is 3 sentences or f
 /* 6. The buyer's sentence has to survive edits — it is rule 4 of the file's
       own doctrine and the first thing anyone reads. */
 console.log('\nrequired copy');
-const REQUIRED = 'One operational interface for heterogeneous unmanned systems.';
+/* Re-baselined with the NGC2 rewrite. The previous sentence was "One
+   operational interface for heterogeneous unmanned systems."; the line below
+   carries the same promise in the product's current voice and is asserted byte
+   for byte for the same reason — it is the first thing anyone reads. */
+const REQUIRED = 'Many makers. Many fleets. One operational picture.';
 if (!strings.includes(REQUIRED)) fail('the opening statement was changed', REQUIRED);
 else console.log('  ok    the opening statement is intact');
 

@@ -1,10 +1,10 @@
 /*
-  DRISHTIKON — product page content.
+  DRISHTIKON-C2 — product page content.
 
   ---------------------------------------------------------------------------
   THIS PAGE IS NOT THE DOCUMENTATION
   ---------------------------------------------------------------------------
-  The page answers four questions: what DRISHTIKON is, why it matters, what it
+  The page answers four questions: what DRISHTIKON-C2 is, why it matters, what it
   does, and why the architecture is different. It is written to be understood
   in under a minute.
 
@@ -30,8 +30,8 @@
   3. AI IS NOT THE HEADLINE. Decision support is advisory and cannot hold
      command authority. It appears once, as a module, named for what it does.
 
-  4. THE FIRST STATEMENT IS THE BUYER'S SENTENCE — "One operational interface
-     for heterogeneous unmanned systems." The category name is the subtitle.
+  4. THE FIRST STATEMENT IS THE BUYER'S SENTENCE — "Many makers. Many fleets.
+     One operational picture." The category name is the subtitle.
 
   5. EVERY SENTENCE EARNS ITS PLACE. One to three sentences per section. If a
      block does not carry a new idea, it comes out.
@@ -82,22 +82,65 @@ export const PLATFORM = {
       + 'real-time mission intelligence.',
     caption: 'PLATFORMS & SENSORS · VIKASANA OPERATING LAYER · OPERATIONAL OUTCOME',
   },
-  heading: 'Built for the mission.',
-  lead:
-    'From mission planning to execution, DRISHTIKON combines a common '
-    + 'operational picture, real-time system data, AI-assisted planning and '
-    + 'coordinated control. Missions can be managed across multiple platforms '
-    + 'and domains from a single software environment.',
-  items: [
-    /* `icon` names a glyph in PLATFORM_ICONS (pages/Drishtikon.js); `wide`
+  heading: 'One platform. Every fleet.',
+  lead:'DRISHTIKON NGC2 combines mission planning, multi-fleet management, live video, telemetry and situational awareness within a common operational picture.',
+  items:
+  [
+    /* `icon` names a glyph in PLATFORM_ICONS (pages/DRISHTIKON-C2.js); `wide`
        makes the card take two of the grid's four columns. The two wide cards
        are the two broadest claims, so the grid's shape follows the copy. */
-    { t: 'Mission Planning', d: 'Plan objectives, routes, tasks and operating areas.', icon: 'layers', wide: true },
-    { t: 'Multi-Platform Control', d: 'Coordinate compatible UAVs, UGVs, USVs and surveillance systems.', icon: 'autonomy' },
-    { t: 'Sensor Fusion', d: 'Bring data from multiple sources into one operational picture.', icon: 'isr' },
-    { t: 'AI-Assisted Operations', d: 'Support planning, analysis and operator decision-making.', icon: 'cpu' },
-    { t: 'Real-Time Mission Management', d: 'Monitor assets, tasks and mission status as operations unfold.', icon: 'shield' },
-    { t: 'Multi-Domain', d: 'Coordinate operations across air, ground and maritime systems.', icon: 'globe', wide: true },
+    {
+      t: 'Common Operational Picture',
+      d: 'One live operational picture shared by every operator.',
+      icon: 'layers',
+      wide: true,
+    },
+    {
+      t: 'Multi-Vendor Interoperability',
+      d: 'Manage systems from different manufacturers through one interface.',
+      icon: 'autonomy',
+    },
+    {
+      t: 'Multi-Fleet Management',
+      d: 'Support operations across air, land, sea and underwater domains.',
+      icon: 'globe',
+    },
+    {
+      t: 'Mission Planning',
+      d: 'Define operating areas, routes and tasks.',
+      icon: 'layers',
+    },
+    {
+      t: 'Digital Twin Rehearsal',
+      d: 'Simulate missions before launch.',
+      icon: 'cpu',
+    },
+    {
+      t: 'Telemetry',
+      d: 'Monitor vehicle position, health and status.',
+      icon: 'shield',
+    },
+    {
+      t: 'Live Video',
+      d: 'View EO/IR video feeds alongside the operational map.',
+      icon: 'isr',
+    },
+    {
+      t: 'Payload Integration',
+      d: 'Integrate sensors and payloads through plug-ins.',
+      icon: 'layers',
+    },
+    {
+      t: 'Situational Awareness',
+      d: 'Combine sensor information into AI-fused tracks.',
+      icon: 'cpu',
+    },
+    {
+      t: 'Platform Control',
+      d: 'Support control modes ranging from operator-led to autonomous operation.',
+      icon: 'autonomy',
+      wide: true,
+    },
   ],
   closing: 'One mission. Multiple systems. One command environment.',
 };
@@ -109,13 +152,13 @@ export const HERO = {
      body had said anything. 'SOFTWARE' also matches the section this page
      lives in, /software, which the eyebrow's job is to name. */
   eyebrow: 'SOFTWARE',
-  title: 'DRISHTIKON',
+  title: ['DRISHTIKON', 'NGC2'],
 
   /* The category, stated plainly above the product's own description. It sits
      in the lower-left of the plate as a two-line block: what this class of
      thing is, then what this particular one is called. */
-  kicker: 'COMMAND AND CONTROL',
-  subtitle: 'Universal Ground Control & Interoperability Platform',
+  kicker: 'NEXT GENERATION COMMAND & CONTROL',
+  subtitle: 'Multi-Vendor, Multi-Fleet C2 Platform',
 
   /* TWO PARAGRAPHS, IN ORDER OF COMMITMENT. The first is the one-sentence
      definition someone repeats after leaving the page. The second is the
@@ -133,11 +176,8 @@ export const HERO = {
      required. Do not paraphrase this line. If it genuinely has to change,
      change it in the checker in the same commit. */
   body: [
-    'One operational interface for heterogeneous unmanned systems.',
-    'DRISHTIKON gives operators one interface for UAVs, UGVs, USVs and '
-    + 'surveillance systems from multiple vendors. Sensor feeds, asset status, '
-    + 'planning and command workflows arrive in a single operational picture — '
-    + 'observe, plan, coordinate, command, review.',
+  'Many makers. Many fleets. One operational picture.',
+  'DRISHTIKON NGC2 brings drones, ground robots, surface vessels and underwater systems from different manufacturers into one command and control interface, without requiring changes to platform hardware.',
   ],
 
   /* The operating lifecycle, as five words. It is the page's table of
@@ -161,7 +201,7 @@ export const HERO = {
 */
 export const PRODUCT_GUIDE = {
   published: false,
-  href: '/assets/docs/DRISHTIKON-Product-Guide.pdf',
+  href: '/assets/docs/DRISHTIKON-C2-Product-Guide.pdf',
   labelWhenPublished: 'Download Full Product Guide',
   labelWhenPending: 'Request Full Product Guide',
 };
@@ -171,7 +211,7 @@ export const PRODUCT_GUIDE = {
 export const GLANCE = {
   heading: ['One console.', 'Multiple platforms.'],
   lead:
-    'DRISHTIKON brings compatible unmanned systems into a common operational picture for mission planning, fleet management and command.',
+    'DRISHTIKON-C2 brings compatible unmanned systems into a common operational picture for mission planning, fleet management and command.',
   blocks: [
     { icon: 'globe', t: 'Common Operational Picture', d: 'See the fleet in one view.' },
     { icon: 'isr', t: 'Mission Planning', d: 'Plan and manage missions.' },
@@ -182,18 +222,34 @@ export const GLANCE = {
 
 /* ── 02 · Architecture ────────────────────────────────────────────────── */
 
-export const ARCHITECTURE = {
-  heading: ['Different platforms.', 'One operational language.'],
+export const ARCHITECTURE =
+{
+  heading: ['One architecture.', 'Every platform.'],
+
   lead:
-    'An adapter layer translates each platform’s native protocol into a Common Data Model, so the operator works with one vocabulary rather than one per vendor.',
-  /* Rendered as the vertical flow diagram. `note` is the one-line gloss shown
-     beside each stage — short enough to read while scrolling past. */
+    'UVICA is VIKASANA’s indigenous interoperability layer, bringing systems from different manufacturers into a unified architecture.',
+
   stages: [
-    { t: 'Platforms', note: 'Native protocols, unchanged.' },
-    { t: 'Adapter Layer', note: 'Translation per platform.' },
-    { t: 'Common Data Model', note: 'One normalized representation.' },
-    { t: 'DRISHTIKON', note: 'Picture, planning, command.' },
-    { t: 'Operator', note: 'One interface.' },
+    {
+      t: 'Any Platform, Any Maker',
+      note: 'UAVs, UGVs, USVs, UUVs, radar and EO/IR.',
+    },
+    {
+      t: 'Universal Adapters',
+      note: 'Standard and proprietary connections.',
+    },
+    {
+      t: 'UVICA',
+      note: 'Unified interoperability architecture.',
+    },
+    {
+      t: 'Safety-Gated Command',
+      note: 'Command authorisation and validation.',
+    },
+    {
+      t: 'Mission Applications',
+      note: 'Planning, coordination, video and AI tracking.',
+    },
   ],
 };
 
@@ -214,9 +270,9 @@ export const MODULAR = {
   lead:
     'Adapters, plugins and mission-specific capabilities attach to the core without changing the operational environment beneath them.',
   /* What the modules attach to. Drawn as the solid bar BENEATH them — see
-     the note at the markup in pages/Drishtikon.js. */
+     the note at the markup in pages/DRISHTIKON-C2.js. */
   core: {
-    name: 'DRISHTIKON CORE',
+    name: 'DRISHTIKON-C2 CORE',
     note: 'THE OPERATIONAL ENVIRONMENT · UNCHANGED BY WHAT ATTACHES TO IT',
   },
   modules: [
@@ -254,7 +310,7 @@ export const FIELD = {
 export const GUIDE = {
   heading: 'Go deeper.',
   lead:
-    'The architecture, capabilities, interfaces and technical specifications of DRISHTIKON.',
+    'The architecture, capabilities, interfaces and technical specifications of DRISHTIKON-C2.',
 };
 
 /*
@@ -269,7 +325,7 @@ export const GUIDE = {
 export const MEDIA = {
   hero: {
     ratio: '16/9',
-    label: '[ DRISHTIKON HERO UI — 16:9 ]',
+    label: '[ DRISHTIKON-C2 HERO UI — 16:9 ]',
     brief:
       'The operator console at rest: common operational picture centre, asset list left, mission panel right. Real interface, no device frame, no gradient wash. This is the product, not decoration.',
   },
@@ -282,7 +338,7 @@ export const MEDIA = {
       'INTEGRATED DATA', 'REAL-TIME AWARENESS',
     ],
   },
-  /* The operations figure, supplied. Three DRISHTIKON views in one render:
+  /* The operations figure, supplied. Three DRISHTIKON-C2 views in one render:
      the asset list, a vehicle's own page, and the live mission map with the
      swarm and quick-action panels. The render arrived on black; the flat
      ground was removed rather than repainted, so the file carries an alpha
@@ -291,7 +347,7 @@ export const MEDIA = {
   operations: {
     image: '/assets/img/drishtikon-ops.webp',
     alt:
-      'Three DRISHTIKON views: the asset list with UAVs, UGVs, USVs and fixed '
+      'Three DRISHTIKON-C2 views: the asset list with UAVs, UGVs, USVs and fixed '
       + 'posts; a single vehicle\'s overview with telemetry and its command '
       + 'actions; and the live mission map with active missions, swarm state '
       + 'and quick actions.',

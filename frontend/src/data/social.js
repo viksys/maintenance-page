@@ -1,27 +1,47 @@
-/*
-  Where the company is, off this site.
-
-  One list, three surfaces — the footer, the header's contact panel and the
-  contact page. They used to disagree: a SOCIAL column in the header listed five
-  networks as inert text, two of which had no icon and none of which had a link,
-  and it was deleted on 23 September 2026 rather than corrected.
-
-  ONLY ACCOUNTS THAT EXIST BELONG HERE. That is what the deleted column got
-  wrong, and the rule that keeps this file honest: a row here renders a link, and
-  a link that 404s is worse than an absent icon.
-*/
-
+import React from 'react';
 import { IconX, IconLinkedIn } from '@/components/Icon';
 
+function IconInstagram(props) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...props}
+    >
+      <rect x="2" y="2" width="20" height="20" rx="5" />
+      <circle cx="12" cy="12" r="5" />
+      <circle
+        cx="17.5"
+        cy="6.5"
+        r="1.2"
+        fill="currentColor"
+        stroke="none"
+      />
+    </svg>
+  );
+}
+
 export const SOCIAL = [
-  /* `label` is the accessible name, not a caption — the links are icon-only, so
-     it is the ONLY name a screen reader has for them. "X" alone is a letter;
-     "VIKASANA Systems on X" says what following it does. */
-  { key: 'x', label: 'VIKASANA Systems on X', href: 'https://x.com/vikasanasystems', Icon: IconX },
+  {
+    key: 'x',
+    label: 'VIKASANA Systems on X',
+    href: 'https://x.com/vikasanasystems',
+    Icon: IconX,
+  },
   {
     key: 'linkedin',
     label: 'VIKASANA Systems on LinkedIn',
     href: 'https://www.linkedin.com/company/vikasana-systems/',
     Icon: IconLinkedIn,
+  },
+  {
+    key: 'instagram',
+    label: 'VIKASANA Systems on Instagram',
+    href: 'https://www.instagram.com/vikasanasystems/',
+    Icon: IconInstagram,
   },
 ];

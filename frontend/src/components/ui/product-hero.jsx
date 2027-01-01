@@ -5,7 +5,7 @@ import { FlickeringGrid } from '@/components/ui/flickering-grid';
 /*
   ProductHero — the light plate every product page opens on.
 
-  EXTRACTED FROM THE DRISHTIKON PAGE, not copied to three more. Four pages now
+  EXTRACTED FROM THE DRISHTIKON-C2 PAGE, not copied to three more. Four pages now
   want this treatment; four copies of a hero is four places to fix the next
   time the dot density or the column split changes, and the fourth copy always
   drifts. The CSS is unchanged and still lives under .dk-hero — the class names
@@ -16,7 +16,7 @@ import { FlickeringGrid } from '@/components/ui/flickering-grid';
   PROPS
   ---------------------------------------------------------------------------
     eyebrow    small label above the wordmark        "MISSION SOFTWARE"
-    title      the product name, set as the plate    "DRISHTIKON"
+    title      the product name, set as the plate    "DRISHTIKON-C2"
     kicker     the category, lower left              "COMMAND AND CONTROL"
     subtitle   what it is, one line under the kicker
     body       array of paragraphs, lower right
@@ -37,7 +37,7 @@ import { FlickeringGrid } from '@/components/ui/flickering-grid';
   ---------------------------------------------------------------------------
   THE TITLE IS SIZED BY ITS OWN LENGTH
   ---------------------------------------------------------------------------
-  .dk-hero__title clamps at 9.2vw, which was solved for "DRISHTIKON" — ten
+  .dk-hero__title clamps at 9.2vw, which was solved for "DRISHTIKON-C2" — ten
   characters landing at about two thirds of the plate, leaving the right third
   empty on purpose. "VIKASANA CONTROL" is sixteen characters INCLUDING A SPACE,
   so at the same setting it would run past the gutter.

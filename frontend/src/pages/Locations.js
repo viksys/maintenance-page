@@ -181,7 +181,24 @@ export default function Locations() {
                         the hero, where a reader looking for it will find it
                         without scrolling. */}
                     {[
-                      { k: 'ADDRESS', v: 'Mangaluru, Karnataka, India' },
+                      {
+                       k: 'ADDRESS',
+                       v: (
+                        <>
+                         <strong>VIKASANA SYSTEMS PRIVATE LIMITED</strong>
+                         <br />
+                         15-5-223/56, 2nd Floor, Shop No. 218,
+                         <br />
+                         Milestone25, Balmatta Road,
+                         <br />
+                         Jyothi Circle to Collectors Gate Junction,
+                         <br />
+                         Mangalore Collectorate, Dakshina Kannada,
+                         <br />
+                         Mangalore, Karnataka, India – 575001
+                       </>
+                      )
+                     },
                       { k: 'EMAIL', v: SITE.email },
                     ].map((r) => (
                       <div key={r.k} className="grid grid-cols-3 gap-4 py-4" style={{ borderBottom: '1px solid var(--stone-100)' }}>

@@ -176,7 +176,7 @@ JetBrains Mono  400, 500, 700
 ```
 
 Nine weight files, two families. (800 is there for .dk-hero__title, the
-product-hero wordmark on DRISHTIKON and the three hardware pages. It asked for
+product-hero wordmark on DRISHTIKON-C2 and the three hardware pages. It asked for
 800 while only 300-700 were loaded, so the browser was synthesising a fake bold
 — a smeared outline rather than a drawn weight.) Down from nineteen files and six families
 (Chakra Petch, Inter, JetBrains Mono, Manrope, Outfit, Space Grotesk).

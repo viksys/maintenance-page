@@ -40,7 +40,7 @@ Instead, internalize them and construct a coherent understanding of what VIKASAN
 
 The company must always be larger than any individual product.
 
-Never define VIKASANA through DRISHTIKON or any future product.
+Never define VIKASANA through DRISHTIKON-C2 or any future product.
 
 Products are temporary implementations.
 
@@ -60,7 +60,7 @@ VIKASANA must never become "the company that builds GCS-X."
 
 Instead,
 
-DRISHTIKON should always be described as one implementation of VIKASANA's broader engineering philosophy.
+DRISHTIKON-C2 should always be described as one implementation of VIKASANA's broader engineering philosophy.
 
 ---
 
@@ -379,7 +379,7 @@ build used.
 
 `frontend/scripts/` holds the verification suite: `check-links.js`,
 `check-artifact.js`, `smoke.mjs`, `contrast.mjs`, `render-check.js`,
-`check-drishtikon-copy.js`. `npm run verify` runs all of them in order, and
+`check-DRISHTIKON-C2-copy.js`. `npm run verify` runs all of them in order, and
 `.github/workflows/verify.yml` runs `npm run verify` on every pull request.
 
 That pipeline exists because the repository already contained most of those

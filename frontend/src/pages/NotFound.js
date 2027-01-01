@@ -16,10 +16,10 @@ import Seo from '@/components/Seo';
 
 const LINKS = [
   { to: '/', label: 'Home', note: 'Company overview' },
-  { to: '/products/platform', label: 'VIKASANA Control', note: 'Control, Edge, and Core platforms' },
+  { to: '/products/platform/vikasana-control', label: 'VIKASANA Control', note: 'Control, Edge, and Core platforms' },
   {
-    to: '/software/drishtikon',
-    label: 'DRISHTIKON',
+    to: '/products/software/drishtikon-c2',
+    label: 'DRISHTIKON-C2',
     note: 'Ground control and mission management',
   },
   { to: '/hardware', label: 'Hardware', note: 'Fielded compute and control devices' },

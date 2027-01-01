@@ -24,24 +24,51 @@
           "key": "Strict-Transport-Security",
           "value": "max-age=63072000; includeSubDomains; preload"
         },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
         {
           "key": "Permissions-Policy",
           "value": "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), interest-cohort=(), magnetometer=(), microphone=(), midi=(), payment=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), usb=(), xr-spatial-tracking=()"
         },
-        { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
-        { "key": "Cross-Origin-Resource-Policy", "value": "same-origin" },
-        { "key": "Cross-Origin-Embedder-Policy", "value": "credentialless" },
-        { "key": "X-Permitted-Cross-Domain-Policies", "value": "none" },
-        { "key": "X-DNS-Prefetch-Control", "value": "off" }
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Resource-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "credentialless"
+        },
+        {
+          "key": "X-Permitted-Cross-Domain-Policies",
+          "value": "none"
+        },
+        {
+          "key": "X-DNS-Prefetch-Control",
+          "value": "off"
+        }
       ]
     },
     {
       "source": "/((?!static/).*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
@@ -65,14 +92,23 @@
     {
       "source": "/(sitemap.xml|robots.txt|site.webmanifest)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=3600" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
       ]
     },
     {
       "source": "/.well-known/security.txt",
       "headers": [
-        { "key": "Content-Type", "value": "text/plain; charset=utf-8" },
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
       ]
     },
     {
@@ -93,37 +129,37 @@
     },
     {
       "source": "/hardware/rugged-mission-pc",
-      "destination": "/hardware/gcs-x-l",
+      "destination": "/products/hardware/rugged-mission-pc",
       "permanent": true
     },
     {
       "source": "/hardware/tactical-tablet",
-      "destination": "/hardware/gcs-x-h",
+      "destination": "/products/hardware/tactical-tablet",
       "permanent": true
     },
     {
       "source": "/hardware/edge-compute-module",
-      "destination": "/hardware/ecm-x",
+      "destination": "/products/hardware/edge-compute-module",
       "permanent": true
     },
     {
       "source": "/hardware/gcs-x",
-      "destination": "/software/drishtikon",
+      "destination": "/products/software/drishtikon-c2",
       "statusCode": 301
     },
     {
       "source": "/hardware/rugged-tactical-command-tablet",
-      "destination": "/hardware/gcs-x-h",
+      "destination": "/products/hardware/tactical-tablet",
       "statusCode": 301
     },
     {
       "source": "/hardware/edge-computing-unit",
-      "destination": "/hardware/ecm-x",
+      "destination": "/products/hardware/edge-compute-module",
       "statusCode": 301
     },
     {
       "source": "/hardware/mission-control-console",
-      "destination": "/hardware/gcs-x-l",
+      "destination": "/products/hardware/rugged-mission-pc",
       "statusCode": 301
     },
     {
@@ -144,6 +180,41 @@
     {
       "source": "/hardware/flight-controller-integration-module",
       "destination": "/hardware",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/field-station",
+      "destination": "/products/platform/vikasana-edge",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/handheld",
+      "destination": "/products/platform/vikasana-core",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/platform",
+      "destination": "/products/platform/vikasana-control",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/gcs-x-l",
+      "destination": "/products/hardware/rugged-mission-pc",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/gcs-x-h",
+      "destination": "/products/hardware/tactical-tablet",
+      "statusCode": 301
+    },
+    {
+      "source": "/hardware/ecm-x",
+      "destination": "/products/hardware/edge-compute-module",
+      "statusCode": 301
+    },
+    {
+      "source": "/software/drishtikon",
+      "destination": "/products/software/drishtikon-c2",
       "statusCode": 301
     }
   ]

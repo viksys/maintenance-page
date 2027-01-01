@@ -60,7 +60,7 @@ const RENDER_INTRINSIC = {
 export default function HardwareProduct({ slug: slugProp }) {
   /*
     The three device routes are declared in App.js as literal paths
-    (/hardware/gcs-x-l and siblings), which have no params, so the route states
+    (/products/hardware/rugged-mission-pc and siblings), which have no params, so the route states
     which device it is explicitly. useParams stays as the fallback.
   */
   const params = useParams();
@@ -92,7 +92,7 @@ export default function HardwareProduct({ slug: slugProp }) {
       <main id="main-content" tabIndex={-1}>
         {/*
           ================= HERO — LIGHT PLATE =================
-          The DRISHTIKON hero, applied to hardware. Same structure, same
+          The DRISHTIKON-C2 hero, applied to hardware. Same structure, same
           classes, same paper: a light plate carrying a flickering dot field,
           the model set very large across the top, and the reading matter along
           the bottom in two columns.
@@ -109,7 +109,7 @@ export default function HardwareProduct({ slug: slugProp }) {
 
           THE PRODUCT RENDER MOVED OUT. It was beside the copy in a two-column
           hero grid; here the plate is type only and the render sits on the
-          dark band immediately below, which is what DRISHTIKON does with its
+          dark band immediately below, which is what DRISHTIKON-C2 does with its
           console screenshot and for the same reason — a photographic object on
           a near-white plate becomes the heaviest thing on it and takes the
           model number's place as the subject.
@@ -148,7 +148,7 @@ export default function HardwareProduct({ slug: slugProp }) {
                     each <p> is alone inside its own Reveal, so :last-of-type
                     matches every one of them and would zero the gaps between
                     them as well as after them. See the same note in
-                    Drishtikon.js. */}
+                    DRISHTIKON-C2.js. */}
                 <div className="dk-hero__paras">
                   {hero.body.map((para, i) => (
                     <Reveal key={para.slice(0, 24)} delay={0.16 + i * 0.06}>
@@ -178,7 +178,7 @@ export default function HardwareProduct({ slug: slugProp }) {
         </section>
 
         {/* The product render, on its own dark band under the plate — the
-            position DRISHTIKON gives its console screenshot.
+            position DRISHTIKON-C2 gives its console screenshot.
 
             Skipped for a device whose record sets `heroRender: false`: ECM-X
             has no render of its own, and the generic scene it borrowed showed

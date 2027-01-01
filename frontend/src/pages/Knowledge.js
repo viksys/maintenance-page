@@ -24,12 +24,12 @@ const TERMS = [
       'A ground control station is the system an operator uses to plan, command, and monitor an unmanned vehicle and its payloads.',
     body:
       'A GCS typically provides mission planning, live telemetry, mapping, sensor and video feeds, and the command interface to the platform. Most platforms ship with a proprietary station tied to that vendor, which is why an operator running several types of system traditionally has to move between several stations, each with its own interface and training burden.',
-    /* /software/drishtikon, not /hardware/gcs-x. The latter was a hardware URL
-       carrying a record named DRISHTIKON — the software platform, mis-filed —
+    /* /products/software/drishtikon-c2, not /hardware/gcs-x. The latter was a hardware URL
+       carrying a record named DRISHTIKON-C2 — the software platform, mis-filed —
        and it has been retired. The edge 301s it here, but a link that relies on
        a redirect is a link that breaks the day the redirect is tidied away. */
-    to: '/software/drishtikon',
-    linkLabel: 'DRISHTIKON Ground Control Station',
+    to: '/products/software/drishtikon-c2',
+    linkLabel: 'DRISHTIKON-C2 Ground Control Station',
   },
   {
     term: 'Command and Control (C2)',
@@ -37,7 +37,7 @@ const TERMS = [
       'Command and control is the exercise of authority over assigned forces and assets, and the systems that make that authority possible.',
     body:
       'In software terms, C2 covers the shared picture of what is happening, the means to task assets against it, safety gating so that unsafe commands cannot be issued by accident, and an auditable record of who ordered what and when. Human authority over the decision chain is the defining constraint, not an optional feature.',
-    to: '/products/platform',
+    to: '/products/platform/vikasana-control',
     linkLabel: 'VIKASANA Control',
   },
   {
@@ -46,7 +46,7 @@ const TERMS = [
       'Mission management is the layer that plans, coordinates, and tracks a mission across its full lifecycle, rather than flying a single vehicle moment to moment.',
     body:
       'It spans planning and rehearsal, allocation of tasks across available assets, monitoring progress against the plan, adaptation when conditions change, and post-mission replay and audit. Where control answers "fly this platform", mission management answers "achieve this objective with whatever is available".',
-    to: '/products/handheld',
+    to: '/products/platform/vikasana-core',
     linkLabel: 'VIKASANA Core',
   },
   {
@@ -55,7 +55,7 @@ const TERMS = [
       'Tactical edge computing is processing data on or near the device that collected it, at the forward edge of operations, instead of sending it to a central data centre.',
     body:
       'It exists because forward operations run on connectivity that is contested, intermittent, or absent. Local inference and sensor fusion keep a unit functional when the link to command degrades, with data synchronising upward opportunistically once a connection returns. Designing edge-first means treating the disconnected case as the baseline and connectivity as the bonus.',
-    to: '/products/field-station',
+    to: '/products/platform/vikasana-edge',
     linkLabel: 'VIKASANA Edge',
   },
   {
@@ -71,8 +71,8 @@ const TERMS = [
       'A Common Operational Picture is a single shared display of the operational situation, used by everyone involved so all parties work from the same information.',
     body:
       'A COP aggregates asset positions, sensor tracks, platform status, and mission state into one view. Its value is coordination: without it, units act on different and occasionally contradictory versions of the same situation, and reconciling them costs exactly the time an operation does not have.',
-    to: '/software/drishtikon',
-    linkLabel: 'DRISHTIKON',
+    to: '/products/software/drishtikon-c2',
+    linkLabel: 'DRISHTIKON-C2',
   },
   {
     term: 'Interoperability',
@@ -87,8 +87,8 @@ const TERMS = [
       'Multi-domain operations means coordinating activity across more than one operational domain — air, land, sea, space, and cyber — as one effort rather than separate campaigns.',
     body:
       'For unmanned systems this means air, ground, and maritime platforms feeding one shared operational picture and being taskable through one command layer. Achieving it depends less on new platforms than on whether the architecture beneath them was designed for a second and third domain from the start.',
-    to: '/software/drishtikon',
-    linkLabel: 'DRISHTIKON',
+    to: '/products/software/drishtikon-c2',
+    linkLabel: 'DRISHTIKON-C2',
   },
   {
     term: 'ISR — Intelligence, Surveillance, Reconnaissance',
@@ -117,7 +117,7 @@ const TERMS = [
       'Safety gating is the practice of validating commands against defined safety rules before they reach a platform, so that unsafe actions are blocked rather than merely discouraged.',
     body:
       'Gates might check geofence boundaries, altitude and airspace limits, link status, or the operator authority level associated with a given command. Implementing the check in the architecture rather than in the user interface is what makes it dependable, since interfaces can be bypassed and misread.',
-    to: '/products/platform',
+    to: '/products/platform/vikasana-control',
     linkLabel: 'VIKASANA Control',
   },
 ];

@@ -30,7 +30,7 @@
   Usage
   -----
       node scripts/render-check.js                 # every registered page
-      node scripts/render-check.js Drishtikon      # one of them
+      node scripts/render-check.js DRISHTIKON-C2      # one of them
 */
 
 const fs = require('fs');
@@ -61,7 +61,7 @@ const { MemoryRouter } = require(CJS_OVERRIDES['react-router-dom']);
 /* The pages worth rendering, and the route each is mounted at. Add a line when
    a page is rebuilt; the cost of an entry is one render. */
 const PAGES = [
-  { name: 'Drishtikon', file: 'pages/Drishtikon.js', route: '/software/drishtikon' },
+  { name: 'DRISHTIKON-C2', file: 'pages/DRISHTIKON-C2.js', route: '/products/software/drishtikon-c2' },
   /* Added 23 September 2026, when all three were rebuilt in one pass: Company
      lost two sections and had its bands replanned, Locations lost two and
      gained the map plate, Careers lost one and was renumbered. Three renders

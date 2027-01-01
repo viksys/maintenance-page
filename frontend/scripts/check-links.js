@@ -12,7 +12,7 @@
 
     - /integration was a live page, linked from the header and the footer, and
       absent from sitemap.xml, because the committed sitemap predated the route.
-    - /assets/docs/DRISHTIKON-Product-Guide.pdf did not exist. A `published:
+    - /assets/docs/DRISHTIKON-C2-Product-Guide.pdf did not exist. A `published:
       false` flag was the only thing standing between a visitor and a 404 on a
       prominent download button.
     - A link to a slug that no data module defines renders the not-found page
@@ -127,12 +127,49 @@ const DETAIL = {
   hardware: [['hardware.js', 'HARDWARE']],
 };
 
+/*
+  RECORD SLUG → PUBLIC SLUG, read out of the registry.
+
+  The hardware devices are addressed by model designation in the data module
+  ('gcs-x-l') and by a descriptive slug in the URL ('rugged-mission-pc'). The
+  mapping lives once, in src/data/seo.js, because scripts/generate-seo.js
+  evaluates that module and writes the sitemap from it. This reads the same
+  table rather than restating it, so a device renamed in one place cannot pass
+  here: an unmapped record throws below instead of being silently skipped.
+*/
+function publicSlugMap() {
+  const source = read(path.join(SRC, 'data', 'seo.js'));
+  const start = source.search(/export\s+const\s+HARDWARE_PUBLIC_SLUG\b/);
+  if (start === -1) throw new Error('src/data/seo.js has no export named HARDWARE_PUBLIC_SLUG');
+
+  const block = source.slice(start, start + source.slice(start).indexOf('};') + 2);
+  const pairs = [...block.matchAll(/(['"`])([^'"`]+)\1\s*:\s*(['"`])([^'"`]+)\3/g)];
+  if (!pairs.length) throw new Error('src/data/seo.js: HARDWARE_PUBLIC_SLUG yielded no pairs');
+
+  return new Map(pairs.map((m) => [m[2], m[4]]));
+}
+
 const { literal, redirect } = routeTable();
+
+const PUBLIC_SLUG = publicSlugMap();
 
 const detailRoutes = [];
 for (const [section, sources] of Object.entries(DETAIL)) {
   for (const [file, exportName] of sources) {
-    for (const slug of slugs(file, exportName)) detailRoutes.push(`/${section}/${slug}`);
+    for (const slug of slugs(file, exportName)) {
+      if (section === 'hardware') {
+        const pub = PUBLIC_SLUG.get(slug);
+        if (!pub) {
+          throw new Error(
+            `src/data/hardware.js has a record '${slug}' with no entry in HARDWARE_PUBLIC_SLUG ` +
+              '(src/data/seo.js), so it has no public URL. Add the mapping and the route in App.js.'
+          );
+        }
+        detailRoutes.push(`/products/hardware/${pub}`);
+        continue;
+      }
+      detailRoutes.push(`/${section}/${slug}`);
+    }
   }
 }
 
@@ -229,7 +266,7 @@ for (const [url, where] of [...assets].sort()) {
 if (guidePublished && guideHref && !fs.existsSync(path.join(PUBLIC, guideHref))) {
   problems.push(
     `MISSING ASSET    ${guideHref}\n` +
-      '    PRODUCT_GUIDE.published is true, so the DRISHTIKON page renders a download\n' +
+      '    PRODUCT_GUIDE.published is true, so the DRISHTIKON-C2 page renders a download\n' +
       '    button pointing at this file. Add the PDF or set published back to false.'
   );
 }
@@ -310,7 +347,7 @@ if (fs.existsSync(vercelPath)) {
     still links to its source.
 
     The two kinds of redirect in vercel.json look identical and are not. An
-    ALIAS — /hardware/tactical-tablet for /hardware/gcs-x-h — is a URL people
+    ALIAS — /hardware/tactical-tablet for /products/hardware/tactical-tablet — is a URL people
     type and may be linked internally, so in-app navigation has to honour it or
     a click lands on the not-found page. A RETIREMENT — the eight
     /hardware/<slug> URLs deleted in the September 2026 purge — exists purely to

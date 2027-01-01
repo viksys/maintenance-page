@@ -193,6 +193,7 @@ function loadRegistry() {
     'ROUTES',
     'STATIC_ROUTES',
     'DETAIL_SECTIONS',
+    'detailPath',
     'detailMeta',
     'metaFor',
     'canonicalPath',
@@ -269,7 +270,7 @@ function appRoutes() {
 
 /* Detail routes, with their records, for every family the registry declares. */
 function detailRoutes() {
-  const { DETAIL_SECTIONS } = loadRegistry();
+  const { DETAIL_SECTIONS, detailPath } = loadRegistry();
   const out = [];
 
   for (const [section, meta] of Object.entries(DETAIL_SECTIONS)) {
@@ -280,7 +281,7 @@ function detailRoutes() {
     for (const [file, exportName] of source.from) {
       for (const record of records(file, exportName)) {
         out.push({
-          route: `${meta.index}/${record.slug}`,
+          route: detailPath(section, record.slug),
           priority: source.priority,
           section,
           record,

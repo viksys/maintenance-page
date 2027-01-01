@@ -4,14 +4,15 @@ import Footer from '@/components/Footer';
 import Reveal from '@/components/Reveal';
 import { BentoGrid, BentoCard } from '@/components/ui/bento-grid';
 import { FlowButton } from '@/components/ui/flow-button';
-import {
-  ArchitectureFlow, CommandPath,
-} from '@/components/drishtikon/Diagrams';
+// import {
+//   ArchitectureFlow, CommandPath,
+// } from '@/components/drishtikon/Diagrams';
 import { band, DARK_BAND, LIGHT_BAND } from '@/lib/bands';
 import EnquiryNote, { EnquiryAddress } from '@/components/EnquiryNote';
 import {
-  HERO, PLATFORM, PRODUCT_GUIDE, GLANCE, ARCHITECTURE, COMMAND,
-  MODULAR, FIELD, GUIDE, MEDIA,
+  HERO, PLATFORM, PRODUCT_GUIDE, GLANCE,
+  //  ARCHITECTURE, COMMAND, MODULAR,
+   FIELD, GUIDE, MEDIA,
 } from '@/data/drishtikon';
 import { ProductHero } from '@/components/ui/product-hero';
 import {
@@ -32,12 +33,12 @@ const PLATFORM_ICONS = {
 
 
 /*
-  /software/drishtikon — the product page.
+  /products/software/DRISHTIKON-C2 — the product page.
 
   ---------------------------------------------------------------------------
   WHAT THIS PAGE IS FOR
   ---------------------------------------------------------------------------
-  A decision-maker should know what DRISHTIKON is, why it matters and what it
+  A decision-maker should know what DRISHTIKON-C2 is, why it matters and what it
   does inside a minute. An engineer should reach the download without reading
   anything. Those are the only two jobs.
 
@@ -103,7 +104,7 @@ const PLATFORM_ICONS = {
   It is kept as a VISUAL decision: on a light band these section labels read as
   structure rather than as an accent, which is what the page's quieter light
   sections want. If that is ever revisited, `return tone.accent` is the whole
-  change and it is safe on both bands. components/drishtikon/Diagrams.jsx
+  change and it is safe on both bands. components/DRISHTIKON-C2/Diagrams.jsx
   carries the same function and the same note; change both or neither.
 */
 function markOn(tone) {
@@ -159,7 +160,7 @@ function GuideButton({ variant = 'light', className }) {
   );
 }
 
-export default function Drishtikon() {
+export default function DRISHTIKON_C2() {
   /*
     BANDS, WRITTEN OUT.
 
@@ -333,7 +334,7 @@ export default function Drishtikon() {
           </div>
         </section>
 
-        {/* ══ 02 · ARCHITECTURE ═══════════════════════════════════════ */}
+        {/* ══ 02 · ARCHITECTURE ═══════════════════════════════════════
         <section style={{ background: B[3].bg, color: B[3].fg }}>
           <div className="container-x section-y">
             <Label n="02" tone={B[3]}>Architecture</Label>
@@ -352,9 +353,9 @@ export default function Drishtikon() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
 
-        {/* ══ 03 · COMMAND ════════════════════════════════════════════ */}
+        {/* ══ 03 · COMMAND ════════════════════════════════════════════
         <section style={{ background: B[4].bg, color: B[4].fg }}>
           <div className="container-x section-y">
             <Label n="03" tone={B[4]}>Command</Label>
@@ -378,7 +379,7 @@ export default function Drishtikon() {
               <p className="meta mt-8 m-0" style={{ color: B[4].body }}>{COMMAND.footnote}</p>
             </Reveal>
           </div>
-        </section>
+        </section> */}
 
         {/*
           ══ 04 · MODULARITY ══════════════════════════════════════════
@@ -395,7 +396,7 @@ export default function Drishtikon() {
           with the modules hanging off it says that in the layout itself, and
           it uses the width the section already has.
         */}
-        <section style={{ background: B[5].bg, color: B[5].fg }}>
+        {/* <section style={{ background: B[5].bg, color: B[5].fg }}>
           <div className="container-x section-y">
             <Label n="04" tone={B[5]}>Modularity</Label>
 
@@ -410,13 +411,13 @@ export default function Drishtikon() {
                   </p>
                 </Reveal>
               </div>
-            </div>
+            </div> */}
 
             {/* The diagram reads bottom-up: five modules sitting on a solid
                 core bar, each dropping a riser onto it. The bar is the only
                 filled shape here — the modules are type and a line, because
                 they are what varies and it is what does not. */}
-            <div className="dk-mod">
+            {/* <div className="dk-mod">
               <div className="dk-mod__grid">
                 {MODULAR.modules.map((m, i) => (
                   <Reveal key={m.t} delay={0.06 + i * 0.06} className="h-full">
@@ -428,11 +429,11 @@ export default function Drishtikon() {
                     </div>
                   </Reveal>
                 ))}
-              </div>
+              </div> */}
 
               {/* The core, last: named on the left, qualified on the right —
                   what they attach to, and that it does not change. */}
-              <Reveal delay={0.36}>
+              {/* <Reveal delay={0.36}>
                 <div className="dk-mod__core">
                   <span className="dk-mod__core-t">{MODULAR.core.name}</span>
                   <span className="dk-mod__core-s">{MODULAR.core.note}</span>
@@ -440,12 +441,12 @@ export default function Drishtikon() {
               </Reveal>
             </div>
           </div>
-        </section>
+        </section> */}
 
         {/* ══ 05 · FIELD ══════════════════════════════════════════════ */}
         <section style={{ background: B[6].bg, color: B[6].fg }}>
           <div className="container-x section-y">
-            <Label n="05" tone={B[6]}>Operations</Label>
+            <Label n="02" tone={B[6]}>Operations</Label>
 
             <Reveal><Headline lines={FIELD.heading} tone={B[6]} /></Reveal>
 
@@ -461,7 +462,7 @@ export default function Drishtikon() {
               ))}
             </div>
 
-            {/* The operations figure. Three DRISHTIKON views — the asset
+            {/* The operations figure. Three DRISHTIKON-C2 views — the asset
                 list, a vehicle's own page and the live mission map — as one
                 object. The file is transparent, like the architecture drawing
                 in section 01, so the band shows through and there is no plate
